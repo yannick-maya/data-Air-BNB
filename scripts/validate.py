@@ -10,7 +10,12 @@ import numpy as np
 def run(con, listings_csv, reviews_csv, out_csv):
     L = pd.read_csv(listings_csv, encoding="utf-8-sig", dtype={"listing_id": "int64"}, low_memory=False)
     R = pd.read_csv(reviews_csv, encoding="utf-8-sig", usecols=["listing_id", "review_id", "date"])
-    R["month"] = pd.to_datetime(R["date"], format="%m/%d/%Y").dt.to_period("M").dt.to_timestamp()
+    # Support both the original m/d/Y export and the ISO (YYYY-MM-DD) export.
+    dates = pd.to_datetime(R["date"], format="%Y-%m-%d", errors="coerce")
+    missing = dates.isna()
+    if missing.any():
+        dates[missing] = pd.to_datetime(R.loc[missing, "date"], format="%m/%d/%Y", errors="coerce")
+    R["month"] = dates.dt.to_period("M").dt.to_timestamp()
 
     rows = []
 

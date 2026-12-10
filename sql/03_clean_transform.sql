@@ -22,7 +22,8 @@ CREATE OR REPLACE TABLE stg_listings AS
 SELECT
     CAST(listing_id AS BIGINT)                                   AS listing_id,
     CAST(host_id AS BIGINT)                                      AS host_id,
-    try_strptime(host_since, '%m/%d/%Y')::DATE                   AS host_since_date,
+    coalesce(try_strptime(host_since, '%m/%d/%Y'),
+             try_strptime(host_since, '%Y-%m-%d'))::DATE         AS host_since_date,
     nullif(trim(host_response_time), '')                         AS host_response_time,
     try_cast(host_response_rate AS DOUBLE)                       AS host_response_rate,     -- fraction 0-1, NULL stays NULL (never 0)
     try_cast(host_acceptance_rate AS DOUBLE)                     AS host_acceptance_rate,   -- fraction 0-1
@@ -62,7 +63,8 @@ CREATE OR REPLACE TABLE stg_reviews AS
 SELECT DISTINCT
     CAST(listing_id AS BIGINT)                  AS listing_id,
     CAST(review_id  AS BIGINT)                  AS review_id,
-    try_strptime(date, '%m/%d/%Y')::DATE        AS review_date
+    coalesce(try_strptime(date, '%m/%d/%Y'),
+             try_strptime(date, '%Y-%m-%d'))::DATE AS review_date
 FROM raw_reviews;
 
 -- Review-extract coverage: which cities actually have review records?

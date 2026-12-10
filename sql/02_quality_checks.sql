@@ -64,10 +64,10 @@ UNION ALL SELECT 'C22','Validity','review_scores_rating outside [0,100] or sub-s
            OR try_cast(review_scores_location AS DOUBLE) NOT BETWEEN 0 AND 10 OR try_cast(review_scores_value AS DOUBLE) NOT BETWEEN 0 AND 10)=0 THEN 'PASS' ELSE 'FAIL' END,''
 UNION ALL SELECT 'C23','Validity','Latitude/longitude missing or out of range',(SELECT count(*) FROM l WHERE try_cast(latitude AS DOUBLE) NOT BETWEEN -90 AND 90 OR try_cast(longitude AS DOUBLE) NOT BETWEEN -180 AND 180 OR latitude IS NULL OR longitude IS NULL)::VARCHAR,'0',
        CASE WHEN (SELECT count(*) FROM l WHERE try_cast(latitude AS DOUBLE) NOT BETWEEN -90 AND 90 OR try_cast(longitude AS DOUBLE) NOT BETWEEN -180 AND 180 OR latitude IS NULL OR longitude IS NULL)=0 THEN 'PASS' ELSE 'FAIL' END,''
-UNION ALL SELECT 'C24','Validity','host_since unparseable (m/d/Y)',(SELECT count(*) FROM l WHERE host_since IS NOT NULL AND try_strptime(host_since,'%m/%d/%Y') IS NULL)::VARCHAR,'0',
-       CASE WHEN (SELECT count(*) FROM l WHERE host_since IS NOT NULL AND try_strptime(host_since,'%m/%d/%Y') IS NULL)=0 THEN 'PASS' ELSE 'FAIL' END,''
-UNION ALL SELECT 'C25','Validity','Review date unparseable (m/d/Y)',(SELECT count(*) FROM r WHERE try_strptime(date,'%m/%d/%Y') IS NULL)::VARCHAR,'0',
-       CASE WHEN (SELECT count(*) FROM r WHERE try_strptime(date,'%m/%d/%Y') IS NULL)=0 THEN 'PASS' ELSE 'FAIL' END,''
+UNION ALL SELECT 'C24','Validity','host_since unparseable (m/d/Y or ISO)',(SELECT count(*) FROM l WHERE host_since IS NOT NULL AND coalesce(try_strptime(host_since,'%m/%d/%Y'),try_strptime(host_since,'%Y-%m-%d')) IS NULL)::VARCHAR,'0',
+       CASE WHEN (SELECT count(*) FROM l WHERE host_since IS NOT NULL AND coalesce(try_strptime(host_since,'%m/%d/%Y'),try_strptime(host_since,'%Y-%m-%d')) IS NULL)=0 THEN 'PASS' ELSE 'FAIL' END,''
+UNION ALL SELECT 'C25','Validity','Review date unparseable (m/d/Y or ISO)',(SELECT count(*) FROM r WHERE coalesce(try_strptime(date,'%m/%d/%Y'),try_strptime(date,'%Y-%m-%d')) IS NULL)::VARCHAR,'0',
+       CASE WHEN (SELECT count(*) FROM r WHERE coalesce(try_strptime(date,'%m/%d/%Y'),try_strptime(date,'%Y-%m-%d')) IS NULL)=0 THEN 'PASS' ELSE 'FAIL' END,''
 UNION ALL SELECT 'C26','Validity','Listing names with encoding corruption (mojibake: Ã / â€)',(SELECT count(*) FROM l WHERE name LIKE '%Ã%' OR name LIKE '%â€%')::VARCHAR,'0',
        CASE WHEN (SELECT count(*) FROM l WHERE name LIKE '%Ã%' OR name LIKE '%â€%')=0 THEN 'PASS' ELSE 'FAIL' END,'Corrupted at source (double-encoded UTF-8). Not repaired; name is excluded from the dashboard data'
 UNION ALL SELECT 'C27','Duplicates','Potential duplicate listings (same host + lat + long + name, different listing_id)',
