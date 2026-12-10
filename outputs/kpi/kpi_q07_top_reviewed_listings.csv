@@ -1,21 +1,21 @@
-﻿listing_id,city,room_type,property_type,neighbourhood,review_count_extract,review_scores_rating,first_review_date,last_review_date
+﻿listing_id,city,room_type,property_type,neighbourhood,review_count,review_scores_rating,first_review_date,last_review_date
 17222007,Paris,Private room,Room in boutique hotel,Enclos-St-Laurent,891,94.0,2017-05-07,2020-12-23
+8637229,Hong Kong,Private room,Private room in condominium,Islands,828,96.0,2015-10-06,2021-01-01
 1249964,Paris,Private room,Private room in apartment,Bourse,796,97.0,2013-06-30,2020-08-08
+32011332,Paris,Hotel room,Room in hostel,Enclos-St-Laurent,762,87.0,2019-05-21,2020-10-26
+2399029,Rome,Private room,Private room in apartment,I Centro Storico,754,93.0,2014-04-06,2021-02-11
+32678719,New York,Hotel room,Room in hotel,Theater District,753,85.0,2019-04-20,2021-01-19
+470817,Rome,Private room,Private room in house,I Centro Storico,717,86.0,2012-07-20,2020-02-29
 24745583,Paris,Hotel room,Room in hostel,Vaugirard,710,86.0,2018-06-24,2020-09-24
+865289,Rome,Entire place,Entire apartment,I Centro Storico,702,85.0,2013-02-04,2021-02-10
 162163,Paris,Entire place,Entire apartment,Elysee,700,86.0,2011-09-26,2021-01-31
-2488829,Paris,Entire place,Entire apartment,Popincourt,636,92.0,2014-03-10,2021-01-23
-5724631,Paris,Entire place,Entire apartment,Palais-Bourbon,621,90.0,2015-03-26,2021-02-07
-530324,Paris,Entire place,Entire apartment,Vaugirard,609,94.0,2012-10-09,2020-08-28
-35065,Paris,Entire place,Entire apartment,Palais-Bourbon,608,93.0,2010-09-08,2021-01-29
-530288,Paris,Entire place,Entire apartment,Vaugirard,607,94.0,2012-09-24,2020-09-13
-6406706,Paris,Private room,Private room in bed and breakfast,Batignolles-Monceau,600,95.0,2015-06-18,2021-01-31
-2173772,Paris,Private room,Private room in apartment,Bourse,581,93.0,2014-02-06,2021-01-31
-1525865,Paris,Private room,Private room in apartment,Opera,577,91.0,2013-09-05,2021-01-10
-530246,Paris,Entire place,Entire apartment,Vaugirard,575,94.0,2012-09-28,2020-09-04
-4911410,Paris,Entire place,Entire apartment,Opera,559,94.0,2015-01-29,2021-01-24
-3622007,Paris,Entire place,Entire apartment,Popincourt,557,90.0,2015-04-19,2021-01-29
-1070274,Paris,Entire place,Entire apartment,Menilmontant,539,95.0,2013-05-07,2021-02-06
-3473556,Paris,Entire place,Entire apartment,Bourse,528,95.0,2014-09-09,2020-09-07
-23517101,Paris,Hotel room,Room in boutique hotel,Observatoire,528,92.0,2017-12-18,2020-03-16
-8532948,Paris,Private room,Private room in apartment,Buttes-Chaumont,525,92.0,2015-10-04,2021-01-20
-11663484,Paris,Entire place,Entire apartment,Popincourt,524,89.0,2016-04-03,2021-02-12
+28323996,Sydney,Entire place,Room in aparthotel,Sydney,685,94.0,2018-10-11,2021-02-09
+2709785,Rome,Private room,Private room in apartment,I Centro Storico,684,94.0,2014-04-15,2020-10-04
+8228690,Bangkok,Entire place,Entire cottage,Lat Krabang,676,96.0,2015-09-17,2020-04-01
+1385250,Rome,Entire place,Entire apartment,I Centro Storico,672,95.0,2013-08-07,2020-10-21
+7944819,Sydney,Private room,Private room in apartment,Botany Bay,671,97.0,2015-11-23,2021-02-03
+825299,Rome,Entire place,Entire apartment,I Centro Storico,670,98.0,2013-02-18,2020-10-30
+747656,Rome,Entire place,Entire apartment,I Centro Storico,663,97.0,2012-10-29,2020-10-18
+31077175,Bangkok,Private room,Private room in hostel,Lat Krabang,661,98.0,2019-01-02,2021-01-14
+898906,Sydney,Entire place,Entire cabin,Pittwater,657,95.0,2013-02-04,2021-02-07
+1373696,Rome,Entire place,Entire apartment,I Centro Storico,654,98.0,2013-08-01,2020-10-29

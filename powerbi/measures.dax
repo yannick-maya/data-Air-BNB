@@ -107,7 +107,7 @@ Avg Sub-score: Value       = AVERAGE ( dim_listings[review_scores_value] )
 
 // ------------------------------ 5. DATA-QUALITY GUARDRAILS (show on the pages) ------------------------------
 Cities with Review Records =
-CALCULATE ( DISTINCTCOUNT ( dim_city[city] ), dim_city[in_review_extract] = TRUE () )
+CALCULATE ( DISTINCTCOUNT ( dim_city[city] ), dim_city[in_review_file] = TRUE () )
 
 Review Coverage Warning =
 VAR c = [Cities with Review Records]

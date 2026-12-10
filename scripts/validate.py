@@ -37,10 +37,10 @@ def run(con, listings_csv, reviews_csv, out_csv):
     add("V05 Total review records (after exact-duplicate removal)", q("SELECT sum(review_count) FROM fact_reviews_monthly"),
         len(R.drop_duplicates(["listing_id", "review_id"])))
     add("V06 Listings with >= 1 review record", q("SELECT count(DISTINCT listing_id) FROM fact_reviews_monthly"), R["listing_id"].nunique())
-    add("V07 Sum of listing-level review_count_extract = total review records",
-        q("SELECT sum(review_count_extract) FROM dim_listings"), len(R.drop_duplicates(["listing_id", "review_id"])))
+    add("V07 Sum of listing-level review_count = total review records",
+        q("SELECT sum(review_count) FROM dim_listings"), len(R.drop_duplicates(["listing_id", "review_id"])))
     add("V08 Distinct review_id values appearing more than once", q("SELECT count(*) FROM (SELECT review_id FROM raw_reviews GROUP BY 1 HAVING count(*)>1)"),
-        int((R["review_id"].value_counts() > 1).sum()), note="Brief says 160 in the full file")
+        int((R["review_id"].value_counts() > 1).sum()), note="Matches the brief (160); duplicates handled, never deleted automatically (D-05)")
     add("V09 Orphan reviews (listing_id not in Listings)", q("SELECT count(*) FROM raw_reviews r LEFT JOIN raw_listings l USING(listing_id) WHERE l.listing_id IS NULL"),
         int((~R["listing_id"].isin(L["listing_id"])).sum()))
 

@@ -69,7 +69,7 @@ Add a **Reset filters bookmark** button on every page.
 | Bar (Top 10) | Axis `listing_id`, Values `[Total Review Records]` (Top N = 10) |
 | Bar | Axis `city`, Values `[Avg Overall Rating (0-100)]`, plus `[Rating Coverage %]` in tooltip - all 10 cities (ratings live in Listings) |
 | Bar | Axis `property_type_group`, Values `[Avg Overall Rating (0-100)]` |
-| Scatter | X `dim_listings[review_count_extract]`, Y `dim_listings[review_scores_rating]`, Details `listing_id` (filter `in_review_scope` = TRUE; log axis X) |
+| Scatter | X `dim_listings[review_count]`, Y `dim_listings[review_scores_rating]`, Details `listing_id` (filter `in_review_scope` = TRUE; log axis X) |
 | Text box | "Review records show activity, not satisfaction. 'Rating' is the listing-level aggregate from Listings.csv." |
 
 ## 6. Quality checklist before screenshots

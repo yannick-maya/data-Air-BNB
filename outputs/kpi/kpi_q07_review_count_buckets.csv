@@ -1,9 +1,81 @@
 ﻿city,review_count_bucket,listings
-Paris,0 (none in extract),7179
-Paris,1,3254
-Paris,2-5,6743
-Paris,6-10,4670
-Paris,11-25,7151
-Paris,26-50,4949
-Paris,51-100,3492
-Paris,100+,2478
+Bangkok,0 (no review),7921
+Bangkok,1,2163
+Bangkok,2-5,2953
+Bangkok,6-10,1439
+Bangkok,11-25,1913
+Bangkok,26-50,1315
+Bangkok,51-100,988
+Bangkok,100+,669
+Cape Town,0 (no review),5368
+Cape Town,1,2202
+Cape Town,2-5,3688
+Cape Town,6-10,1973
+Cape Town,11-25,2427
+Cape Town,26-50,1662
+Cape Town,51-100,1174
+Cape Town,100+,592
+Hong Kong,0 (no review),3219
+Hong Kong,1,691
+Hong Kong,2-5,842
+Hong Kong,6-10,450
+Hong Kong,11-25,614
+Hong Kong,26-50,484
+Hong Kong,51-100,396
+Hong Kong,100+,391
+Istanbul,0 (no review),12846
+Istanbul,1,2995
+Istanbul,2-5,3413
+Istanbul,6-10,1506
+Istanbul,11-25,1721
+Istanbul,26-50,989
+Istanbul,51-100,704
+Istanbul,100+,345
+Mexico City,0 (no review),5386
+Mexico City,1,1912
+Mexico City,2-5,3014
+Mexico City,6-10,1866
+Mexico City,11-25,2766
+Mexico City,26-50,2136
+Mexico City,51-100,1761
+Mexico City,100+,1224
+New York,0 (no review),9523
+New York,1,4116
+New York,2-5,6997
+New York,6-10,3722
+New York,11-25,4561
+New York,26-50,3010
+New York,51-100,2667
+New York,100+,2416
+Paris,0 (no review),15462
+Paris,1,6385
+Paris,2-5,12519
+Paris,6-10,7694
+Paris,11-25,10261
+Paris,26-50,6023
+Paris,51-100,3800
+Paris,100+,2546
+Rio de Janeiro,0 (no review),9958
+Rio de Janeiro,1,3269
+Rio de Janeiro,2-5,5001
+Rio de Janeiro,6-10,2299
+Rio de Janeiro,11-25,2672
+Rio de Janeiro,26-50,1604
+Rio de Janeiro,51-100,1144
+Rio de Janeiro,100+,668
+Rome,0 (no review),6442
+Rome,1,2257
+Rome,2-5,3678
+Rome,6-10,2203
+Rome,11-25,3341
+Rome,26-50,2895
+Rome,51-100,3125
+Rome,100+,3706
+Sydney,0 (no review),10031
+Sydney,1,5494
+Sydney,2-5,7252
+Sydney,6-10,2876
+Sydney,11-25,3204
+Sydney,26-50,2100
+Sydney,51-100,1522
+Sydney,100+,1151

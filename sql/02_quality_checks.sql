@@ -18,7 +18,7 @@ UNION ALL SELECT 'C02','Structure','Listings: number of columns',(SELECT count(*
        CASE WHEN (SELECT count(*) FROM information_schema.columns WHERE table_name='raw_listings')=33 THEN 'PASS' ELSE 'FAIL' END,''
 UNION ALL SELECT 'C03','Structure','Reviews: number of records',(SELECT count(*) FROM r)::VARCHAR,'5373143',
        CASE WHEN (SELECT count(*) FROM r)=5373143 THEN 'PASS' ELSE 'FAIL' END,
-       'A count of 1,048,575 = Excel row limit (1,048,576 incl. header): the file was truncated before delivery'
+       'The delivered file has the expected 5,373,143 records; the earlier 1,048,575-row export had been truncated at the Excel row limit'
 UNION ALL SELECT 'C04','Structure','Reviews: number of columns',(SELECT count(*) FROM information_schema.columns WHERE table_name='raw_reviews')::VARCHAR,'4',
        CASE WHEN (SELECT count(*) FROM information_schema.columns WHERE table_name='raw_reviews')=4 THEN 'PASS' ELSE 'FAIL' END,''
 UNION ALL SELECT 'C05','Keys','Listings: listing_id is unique (rows - distinct ids)',((SELECT count(*) FROM l)-(SELECT count(DISTINCT listing_id) FROM l))::VARCHAR,'0',
@@ -27,7 +27,7 @@ UNION ALL SELECT 'C06','Keys','Listings: NULL listing_id',(SELECT count(*) FROM 
        CASE WHEN (SELECT count(*) FROM l WHERE listing_id IS NULL)=0 THEN 'PASS' ELSE 'FAIL' END,''
 UNION ALL SELECT 'C07','Keys','Reviews: review_id values that appear more than once',(SELECT count(*) FROM (SELECT review_id FROM r GROUP BY 1 HAVING count(*)>1))::VARCHAR,'160',
        CASE WHEN (SELECT count(*) FROM (SELECT review_id FROM r GROUP BY 1 HAVING count(*)>1))=160 THEN 'PASS' ELSE 'FAIL' END,
-       'Brief says 160 in the FULL file; 0 in a truncated extract is expected'
+       'Matches the brief; repeated review_id values are investigated and handled, never deleted automatically (D-05)'
 UNION ALL SELECT 'C08','Keys','Reviews: (listing_id, review_id) pairs that appear more than once',(SELECT count(*) FROM (SELECT listing_id,review_id FROM r GROUP BY 1,2 HAVING count(*)>1))::VARCHAR,'0',
        CASE WHEN (SELECT count(*) FROM (SELECT listing_id,review_id FROM r GROUP BY 1,2 HAVING count(*)>1))=0 THEN 'PASS' ELSE 'FAIL' END,'Composite key'
 UNION ALL SELECT 'C09','Keys','Reviews: orphan listing_id (not in Listings)',(SELECT count(*) FROM r LEFT JOIN l USING(listing_id) WHERE l.listing_id IS NULL)::VARCHAR,'0',
@@ -38,7 +38,7 @@ UNION ALL SELECT 'C12','Coverage','Cities present in Listings',(SELECT count(DIS
        CASE WHEN (SELECT count(DISTINCT city) FROM l)=10 THEN 'PASS' ELSE 'FAIL' END,''
 UNION ALL SELECT 'C13','Coverage','Cities covered by the Reviews file',(SELECT count(DISTINCT l.city) FROM r JOIN l USING(listing_id))::VARCHAR,'10',
        CASE WHEN (SELECT count(DISTINCT l.city) FROM r JOIN l USING(listing_id))=10 THEN 'PASS' ELSE 'FAIL' END,
-       'If < 10 the Reviews file is a partial extract: review KPIs are NOT comparable across cities'
+       'All 10 cities are covered; the pipeline still guards against a partial Reviews file'
 UNION ALL SELECT 'C14','Validity','Price: non-numeric / unparseable',(SELECT count(*) FROM l WHERE price IS NOT NULL AND try_cast(price AS DOUBLE) IS NULL)::VARCHAR,'0',
        CASE WHEN (SELECT count(*) FROM l WHERE price IS NOT NULL AND try_cast(price AS DOUBLE) IS NULL)=0 THEN 'PASS' ELSE 'FAIL' END,'Price is already numeric in this file'
 UNION ALL SELECT 'C15','Validity','Price: NULL',(SELECT count(*) FROM l WHERE price IS NULL)::VARCHAR,'0',
@@ -48,7 +48,7 @@ UNION ALL SELECT 'C16','Validity','Price: zero or negative (invalid for analysis
 UNION ALL SELECT 'C17','Validity','Price: extreme (outside Tukey fences k=3 on log10 price, per city)',
        (SELECT count(*) FROM l_city JOIN fences USING(city) WHERE p>0 AND (log10(p)>q3+3*(q3-q1) OR log10(p)<q1-3*(q3-q1)))::VARCHAR,'info','INFO','Flagged price_extreme; kept in data; excluded only from "robust" measures'
 UNION ALL SELECT 'C18','Validity','Accommodates = 0',(SELECT count(*) FROM l WHERE try_cast(accommodates AS INT)=0)::VARCHAR,'0',
-       CASE WHEN (SELECT count(*) FROM l WHERE try_cast(accommodates AS INT)=0)=0 THEN 'PASS' ELSE 'FAIL' END,'Set to NULL in accommodates_clean'
+       CASE WHEN (SELECT count(*) FROM l WHERE try_cast(accommodates AS INT)=0)=0 THEN 'PASS' ELSE 'FAIL' END,'Set to NULL in dim_listings.accommodates'
 UNION ALL SELECT 'C19','Validity','minimum_nights > 365',(SELECT count(*) FROM l WHERE try_cast(minimum_nights AS BIGINT)>365)::VARCHAR,'info','INFO','minimum_nights_clean = NULL above 365'
 UNION ALL SELECT 'C20','Validity','maximum_nights > 3650 (placeholder values such as 2,147,483,647)',(SELECT count(*) FROM l WHERE try_cast(maximum_nights AS BIGINT)>3650)::VARCHAR,'info','INFO','maximum_nights_clean = NULL above 3650'
 UNION ALL SELECT 'C21','Validity','Host response/acceptance rate outside [0,1]',(SELECT count(*) FROM l WHERE try_cast(host_response_rate AS DOUBLE) NOT BETWEEN 0 AND 1 OR try_cast(host_acceptance_rate AS DOUBLE) NOT BETWEEN 0 AND 1)::VARCHAR,'0',

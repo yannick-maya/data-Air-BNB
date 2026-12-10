@@ -1,26 +1,26 @@
-﻿listing_id,city,room_type,property_type,review_scores_rating,mean_sub_score,review_count_extract
+﻿listing_id,city,room_type,property_type,review_scores_rating,mean_sub_score,review_count
 2577,Paris,Entire place,Entire loft,100.0,10.0,1
 3109,Paris,Entire place,Entire apartment,100.0,10.0,9
 12452,Paris,Entire place,Entire apartment,100.0,10.0,22
-15077,Cape Town,Private room,Private room in apartment,100.0,10.0,
-15285,Cape Town,Entire place,Entire guesthouse,100.0,10.0,
-15396,New York,Entire place,Entire apartment,100.0,10.0,
-15704,Cape Town,Entire place,Entire villa,100.0,10.0,
-16259,Cape Town,Entire place,Entire guesthouse,100.0,10.0,
-18198,New York,Private room,Private room in condominium,100.0,10.0,
-22994,Cape Town,Entire place,Entire house,100.0,10.0,
-28707,Cape Town,Entire place,Entire apartment,100.0,10.0,
-32329,New York,Entire place,Entire apartment,100.0,10.0,
-33156,New York,Entire place,Entire apartment,100.0,10.0,
-33368,Istanbul,Private room,Private room in apartment,100.0,10.0,
-34760,New York,Private room,Private room in townhouse,100.0,10.0,
+15077,Cape Town,Private room,Private room in apartment,100.0,10.0,5
+15285,Cape Town,Entire place,Entire guesthouse,100.0,10.0,9
+15396,New York,Entire place,Entire apartment,100.0,10.0,5
+15704,Cape Town,Entire place,Entire villa,100.0,10.0,1
+16259,Cape Town,Entire place,Entire guesthouse,100.0,10.0,9
+18198,New York,Private room,Private room in condominium,100.0,10.0,29
+22994,Cape Town,Entire place,Entire house,100.0,10.0,14
+28707,Cape Town,Entire place,Entire apartment,100.0,10.0,4
+32329,New York,Entire place,Entire apartment,100.0,10.0,3
+33156,New York,Entire place,Entire apartment,100.0,10.0,20
+33368,Istanbul,Private room,Private room in apartment,100.0,10.0,1
+34760,New York,Private room,Private room in townhouse,100.0,10.0,28
 40143,Paris,Entire place,Entire apartment,100.0,10.0,11
-44334,Cape Town,Private room,Private room in bed and breakfast,100.0,10.0,
-44429,Istanbul,Entire place,Entire apartment,100.0,10.0,
-48736,Bangkok,Private room,Private room in apartment,100.0,10.0,
+44334,Cape Town,Private room,Private room in bed and breakfast,100.0,10.0,23
+44429,Istanbul,Entire place,Entire apartment,100.0,10.0,23
+48736,Bangkok,Private room,Private room in apartment,100.0,10.0,1
 55239,Paris,Entire place,Entire apartment,100.0,10.0,17
-57754,New York,Entire place,Entire loft,100.0,10.0,
-58137,Rome,Private room,Private room in bed and breakfast,100.0,10.0,
-58955,Mexico City,Entire place,Entire loft,100.0,10.0,
-65834,New York,Entire place,Entire apartment,100.0,10.0,
-66009,Sydney,Private room,Private room in apartment,100.0,10.0,
+57754,New York,Entire place,Entire loft,100.0,10.0,125
+58137,Rome,Private room,Private room in bed and breakfast,100.0,10.0,1
+58955,Mexico City,Entire place,Entire loft,100.0,10.0,42
+65834,New York,Entire place,Entire apartment,100.0,10.0,11
+66009,Sydney,Private room,Private room in apartment,100.0,10.0,1

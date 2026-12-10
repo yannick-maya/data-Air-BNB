@@ -30,7 +30,7 @@ let
         {"review_scores_rating", type number}, {"review_scores_accuracy", type number}, {"review_scores_cleanliness", type number},
         {"review_scores_checkin", type number}, {"review_scores_communication", type number}, {"review_scores_location", type number},
         {"review_scores_value", type number}, {"has_review_score", type logical},
-        {"review_count_extract", Int64.Type}, {"first_review_date", type date}, {"last_review_date", type date}, {"in_review_scope", type logical}
+        {"review_count", Int64.Type}, {"first_review_date", type date}, {"last_review_date", type date}, {"in_review_scope", type logical}
     }, "en-US")
 in
     Typed
@@ -57,6 +57,6 @@ let
     Source = Csv.Document(File.Contents(DataFolder & "\dim_city.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
     Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
     Typed = Table.TransformColumnTypes(Promoted, {{"city", type text}, {"country", type text}, {"currency_code", type text},
-                {"listing_count", Int64.Type}, {"in_review_extract", type logical}, {"review_rows_in_extract", Int64.Type}}, "en-US")
+                {"listing_count", Int64.Type}, {"in_review_file", type logical}, {"review_rows", Int64.Type}}, "en-US")
 in
     Typed

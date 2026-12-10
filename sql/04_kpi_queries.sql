@@ -87,7 +87,7 @@ CREATE OR REPLACE TABLE kpi_q06_top_rated_listings AS
 SELECT listing_id, city, room_type, property_type, review_scores_rating,
        round((review_scores_accuracy + review_scores_cleanliness + review_scores_checkin
             + review_scores_communication + review_scores_location + review_scores_value) / 6.0, 2) AS mean_sub_score,
-       review_count_extract
+       review_count
 FROM dim_listings
 WHERE review_scores_rating IS NOT NULL AND review_scores_accuracy IS NOT NULL AND review_scores_cleanliness IS NOT NULL
   AND review_scores_checkin IS NOT NULL AND review_scores_communication IS NOT NULL
@@ -98,27 +98,27 @@ LIMIT 25;
 -- Q7 : number of reviews per listing (Reviews extract) -------------------------------------------
 CREATE OR REPLACE TABLE kpi_q07_reviews_per_listing_summary AS
 SELECT city, count(*) AS listings_in_city,
-       count(*) FILTER (WHERE review_count_extract > 0) AS listings_with_reviews_in_extract,
-       sum(review_count_extract) AS total_review_records,
-       round(avg(review_count_extract) FILTER (WHERE review_count_extract > 0), 2) AS mean_reviews_per_reviewed_listing,
-       quantile_cont(review_count_extract, 0.5) FILTER (WHERE review_count_extract > 0) AS median_reviews_per_reviewed_listing,
-       quantile_cont(review_count_extract, 0.9) FILTER (WHERE review_count_extract > 0) AS p90_reviews_per_reviewed_listing,
-       max(review_count_extract) AS max_reviews_single_listing
+       count(*) FILTER (WHERE review_count > 0) AS listings_with_reviews,
+       sum(review_count) AS total_review_records,
+       round(avg(review_count) FILTER (WHERE review_count > 0), 2) AS mean_reviews_per_reviewed_listing,
+       quantile_cont(review_count, 0.5) FILTER (WHERE review_count > 0) AS median_reviews_per_reviewed_listing,
+       quantile_cont(review_count, 0.9) FILTER (WHERE review_count > 0) AS p90_reviews_per_reviewed_listing,
+       max(review_count) AS max_reviews_single_listing
 FROM dim_listings WHERE in_review_scope GROUP BY city;
 
 CREATE OR REPLACE TABLE kpi_q07_review_count_buckets AS
 SELECT city,
-       CASE WHEN review_count_extract = 0 THEN '0 (none in extract)' WHEN review_count_extract = 1 THEN '1'
-            WHEN review_count_extract <= 5 THEN '2-5' WHEN review_count_extract <= 10 THEN '6-10'
-            WHEN review_count_extract <= 25 THEN '11-25' WHEN review_count_extract <= 50 THEN '26-50'
-            WHEN review_count_extract <= 100 THEN '51-100' ELSE '100+' END AS review_count_bucket,
+       CASE WHEN review_count = 0 THEN '0 (no review)' WHEN review_count = 1 THEN '1'
+            WHEN review_count <= 5 THEN '2-5' WHEN review_count <= 10 THEN '6-10'
+            WHEN review_count <= 25 THEN '11-25' WHEN review_count <= 50 THEN '26-50'
+            WHEN review_count <= 100 THEN '51-100' ELSE '100+' END AS review_count_bucket,
        count(*) AS listings
-FROM dim_listings WHERE in_review_scope GROUP BY 1, 2 ORDER BY city, min(review_count_extract);
+FROM dim_listings WHERE in_review_scope GROUP BY 1, 2 ORDER BY city, min(review_count);
 
 CREATE OR REPLACE TABLE kpi_q07_top_reviewed_listings AS
-SELECT listing_id, city, room_type, property_type, neighbourhood, review_count_extract, review_scores_rating,
+SELECT listing_id, city, room_type, property_type, neighbourhood, review_count, review_scores_rating,
        first_review_date, last_review_date
-FROM dim_listings WHERE in_review_scope ORDER BY review_count_extract DESC, listing_id LIMIT 20;
+FROM dim_listings WHERE in_review_scope ORDER BY review_count DESC, listing_id LIMIT 20;
 
 -- Q8 : review activity over time ----------------------------------------------------------------
 CREATE OR REPLACE TABLE kpi_q08_reviews_by_month AS
@@ -235,8 +235,8 @@ FROM dim_listings GROUP BY city ORDER BY city;
 
 -- Q12 : review activity vs listing-level rating (Spearman, only where review records exist) -------------
 CREATE OR REPLACE TABLE kpi_q12_review_activity_vs_rating AS
-WITH b AS (SELECT city, review_count_extract AS n, review_scores_rating AS s FROM dim_listings
-           WHERE in_review_scope AND review_count_extract > 0 AND review_scores_rating IS NOT NULL),
+WITH b AS (SELECT city, review_count AS n, review_scores_rating AS s FROM dim_listings
+           WHERE in_review_scope AND review_count > 0 AND review_scores_rating IS NOT NULL),
 r AS (SELECT city, n, s, rank() OVER (PARTITION BY city ORDER BY n) AS rn, rank() OVER (PARTITION BY city ORDER BY s) AS rs FROM b)
 SELECT city, count(*) AS listings, round(corr(rn, rs), 3) AS spearman_reviews_vs_rating,
        round(avg(s) FILTER (WHERE n <= 5), 2) AS avg_rating_1_to_5_reviews,

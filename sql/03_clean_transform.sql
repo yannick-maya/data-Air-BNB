@@ -82,7 +82,7 @@ SELECT (SELECT count(*) FROM raw_reviews) >= 5373143 AS is_complete_file,
 
 -- Per-listing review statistics
 CREATE OR REPLACE TABLE stg_listing_review_stats AS
-SELECT listing_id, count(*) AS review_count_extract,
+SELECT listing_id, count(*) AS review_count,
        min(review_date) AS first_review_date, max(review_date) AS last_review_date
 FROM stg_reviews GROUP BY listing_id;
 
@@ -168,7 +168,7 @@ SELECT
     -- ---------- review activity (from Reviews.csv extract) ----------
     -- NULL (= unknown, NOT zero) when the listing lies outside the scope covered by the supplied Reviews file
     CASE WHEN sc.is_complete_file OR (cov.city IS NOT NULL AND s.listing_id <= sc.max_reviewed_listing_id)
-         THEN coalesce(rs.review_count_extract, 0) END             AS review_count_extract,
+         THEN coalesce(rs.review_count, 0) END             AS review_count,
     rs.first_review_date,
     rs.last_review_date,
     (sc.is_complete_file OR (cov.city IS NOT NULL AND s.listing_id <= sc.max_reviewed_listing_id)) AS in_review_scope
@@ -204,8 +204,8 @@ FROM generate_series(
 CREATE OR REPLACE TABLE dim_city AS
 SELECT c.city, c.country, c.currency_code,
        count(l.listing_id) AS listing_count,
-       (cov.city IS NOT NULL) AS in_review_extract,
-       coalesce(cov.review_rows, 0) AS review_rows_in_extract
+       (cov.city IS NOT NULL) AS in_review_file,
+       coalesce(cov.review_rows, 0) AS review_rows
 FROM dim_city_currency c
 LEFT JOIN stg_listings l ON l.city = c.city
 LEFT JOIN ref_review_coverage cov ON cov.city = c.city

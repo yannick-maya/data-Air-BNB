@@ -9,8 +9,8 @@ Bangkok,has_pool,55.8,50.6,1.1,19360
 Bangkok,has_wifi,86.8,87.0,1.0,19360
 Bangkok,has_elevator,55.6,56.7,0.98,19360
 Bangkok,has_air_conditioning,93.8,96.8,0.97,19360
-Bangkok,has_workspace,64.2,68.9,0.93,19360
 Bangkok,instant_bookable,56.7,61.2,0.93,19360
+Bangkok,has_workspace,64.2,68.9,0.93,19360
 Bangkok,has_washer,64.8,70.8,0.91,19360
 Bangkok,host_is_superhost,17.4,20.9,0.83,19359
 Cape Town,sleeps_4_plus,89.7,35.8,2.51,19086
@@ -51,8 +51,8 @@ Istanbul,has_elevator,33.9,24.9,1.36,24517
 Istanbul,amenities_30_plus,16.6,12.9,1.29,24517
 Istanbul,host_is_superhost,13.7,13.0,1.05,24503
 Istanbul,has_workspace,70.2,70.1,1.0,24517
-Istanbul,has_wifi,92.5,93.8,0.99,24517
 Istanbul,has_kitchen,82.1,82.7,0.99,24517
+Istanbul,has_wifi,92.5,93.8,0.99,24517
 Istanbul,has_washer,68.7,70.9,0.97,24517
 Istanbul,instant_bookable,51.7,56.6,0.91,24517
 Mexico City,has_pool,15.5,4.2,3.73,20058
@@ -122,11 +122,11 @@ Rome,instant_bookable,61.2,56.9,1.08,27641
 Rome,has_kitchen,79.2,74.5,1.06,27641
 Rome,has_elevator,48.0,47.0,1.02,27641
 Rome,has_wifi,94.7,94.0,1.01,27641
-Rome,host_is_superhost,25.5,26.0,0.98,27630
 Rome,has_workspace,68.2,69.7,0.98,27641
+Rome,host_is_superhost,25.5,26.0,0.98,27630
 Rome,has_free_parking,9.3,11.1,0.85,27641
-Sydney,sleeps_4_plus,80.2,23.9,3.36,33630
 Sydney,two_plus_bedrooms,82.6,24.6,3.36,31421
+Sydney,sleeps_4_plus,80.2,23.9,3.36,33630
 Sydney,entire_place,91.5,50.2,1.82,33630
 Sydney,amenities_30_plus,28.9,16.5,1.75,33630
 Sydney,has_pool,23.4,15.5,1.51,33630

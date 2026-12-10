@@ -93,7 +93,7 @@ def main():
         UNION ALL SELECT 'minimum_nights > 365 -> NULL (clean col)', count(*) FILTER (WHERE minimum_nights_clean IS NULL) FROM dim_listings
         UNION ALL SELECT 'maximum_nights > 3650 -> NULL (clean col)', count(*) FILTER (WHERE maximum_nights_clean IS NULL) FROM dim_listings
         UNION ALL SELECT 'bedrooms missing (kept NULL, flagged)', count(*) FILTER (WHERE bedrooms_missing) FROM dim_listings
-        UNION ALL SELECT 'listings outside review scope (review_count NULL)', count(*) FILTER (WHERE NOT in_review_scope) FROM dim_listings
+        UNION ALL SELECT 'listings outside review scope (review_count unknown)', count(*) FILTER (WHERE NOT in_review_scope) FROM dim_listings
         UNION ALL SELECT 'exact duplicate review rows removed (listing_id, review_id)', (SELECT count(*) FROM raw_reviews) - (SELECT count(*) FROM stg_reviews)
     """).df()
     audit.to_csv(ROOT / "outputs/cleaning_audit.csv", index=False, encoding="utf-8-sig")
