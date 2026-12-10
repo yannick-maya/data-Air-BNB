@@ -1,0 +1,11 @@
+﻿city,listings,listings_with_district,district_completeness_pct,distinct_neighbourhoods
+Paris,64690,0,0.0,20
+New York,37012,37012,100.0,220
+Sydney,33630,0,0.0,38
+Rome,27647,0,0.0,15
+Rio de Janeiro,26615,0,0.0,151
+Istanbul,24519,0,0.0,39
+Mexico City,20065,0,0.0,16
+Bangkok,19361,0,0.0,50
+Cape Town,19086,0,0.0,93
+Hong Kong,7087,0,0.0,18

@@ -1,0 +1,22 @@
+{
+  "name": "AnalystLab Airbnb Market Intelligence",
+  "dataColors": ["#FF5A5F", "#00A699", "#484848", "#FC642D", "#767676", "#FFB400", "#8CE071", "#7B0051"],
+  "background": "#FFFFFF",
+  "foreground": "#222222",
+  "tableAccent": "#FF5A5F",
+  "good": "#00A699",
+  "neutral": "#FFB400",
+  "bad": "#C13515",
+  "textClasses": {
+    "title":   { "fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#222222" },
+    "label":   { "fontFace": "Segoe UI", "fontSize": 10, "color": "#484848" },
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 24, "color": "#FF5A5F" }
+  },
+  "visualStyles": {
+    "*": { "*": {
+      "title":      [{ "show": true, "fontColor": { "solid": { "color": "#222222" } }, "fontSize": 12 }],
+      "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
+      "border":     [{ "show": true, "color": { "solid": { "color": "#E6E6E6" } }, "radius": 6 }]
+    } }
+  }
+}

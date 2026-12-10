@@ -1,0 +1,8 @@
+# Datasets are never committed (hundreds of MB): reviewer regenerates them with run_pipeline.py
+data/raw/*.csv
+data/new data/
+data/processed/*.csv
+data/processed/*.duckdb
+__pycache__/
+*.pyc
+*.log

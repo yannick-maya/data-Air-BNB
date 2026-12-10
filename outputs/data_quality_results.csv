@@ -1,0 +1,29 @@
+﻿id,category,check_name,observed,expected,status,note
+C01,Structure,Listings: number of records,279712,279712,PASS,Brief section 4
+C02,Structure,Listings: number of columns,33,33,PASS,
+C03,Structure,Reviews: number of records,1048575,5373143,FAIL,"A count of 1,048,575 = Excel row limit (1,048,576 incl. header): the file was truncated before delivery"
+C04,Structure,Reviews: number of columns,4,4,PASS,
+C05,Keys,Listings: listing_id is unique (rows - distinct ids),0,0,PASS,Primary key
+C06,Keys,Listings: NULL listing_id,0,0,PASS,
+C07,Keys,Reviews: review_id values that appear more than once,0,160,FAIL,Brief says 160 in the FULL file; 0 in a truncated extract is expected
+C08,Keys,"Reviews: (listing_id, review_id) pairs that appear more than once",0,0,PASS,Composite key
+C09,Keys,Reviews: orphan listing_id (not in Listings),0,0,PASS,Foreign key integrity
+C10,Keys,Listings with at least one review in the Reviews file,32737,info,INFO,One-to-many relationship
+C11,Keys,Listings with NO review record in the Reviews file,246975,info,INFO,Not an error: not every listing has a review record
+C12,Coverage,Cities present in Listings,10,10,PASS,
+C13,Coverage,Cities covered by the Reviews file,1,10,FAIL,If < 10 the Reviews file is a partial extract: review KPIs are NOT comparable across cities
+C14,Validity,Price: non-numeric / unparseable,0,0,PASS,Price is already numeric in this file
+C15,Validity,Price: NULL,0,0,PASS,
+C16,Validity,Price: zero or negative (invalid for analysis),113,0,FAIL,"Flagged price_valid = FALSE, excluded from price KPIs, rows kept"
+C17,Validity,"Price: extreme (outside Tukey fences k=3 on log10 price, per city)",641,info,INFO,"Flagged price_extreme; kept in data; excluded only from ""robust"" measures"
+C18,Validity,Accommodates = 0,85,0,FAIL,Set to NULL in accommodates_clean
+C19,Validity,minimum_nights > 365,96,info,INFO,minimum_nights_clean = NULL above 365
+C20,Validity,"maximum_nights > 3650 (placeholder values such as 2,147,483,647)",53,info,INFO,maximum_nights_clean = NULL above 3650
+C21,Validity,"Host response/acceptance rate outside [0,1]",0,0,PASS,"Rates are fractions (0-1), not percentages"
+C22,Validity,"review_scores_rating outside [0,100] or sub-scores outside [0,10]",0,0,PASS,
+C23,Validity,Latitude/longitude missing or out of range,0,0,PASS,
+C24,Validity,host_since unparseable (m/d/Y),0,0,PASS,
+C25,Validity,Review date unparseable (m/d/Y),0,0,PASS,
+C26,Validity,Listing names with encoding corruption (mojibake: Ã / â€),38328,0,FAIL,Corrupted at source (double-encoded UTF-8). Not repaired; name is excluded from the dashboard data
+C27,Duplicates,"Potential duplicate listings (same host + lat + long + name, different listing_id)",356,info,INFO,Reported only; not removed (could be legitimate multi-unit buildings)
+C28,Duplicates,Fully identical rows (all 33 columns),0,0,PASS,

@@ -1,0 +1,51 @@
+﻿city,currency_code,bedrooms_band,listings_valid_price,median_price,median_ratio_to_city_median
+Bangkok,THB,1,13467,989.0,0.899
+Bangkok,THB,2,2515,1999.0,1.817
+Bangkok,THB,3,659,3200.0,2.909
+Bangkok,THB,4,293,4950.0,4.5
+Bangkok,THB,5+,285,5500.0,5.0
+Cape Town,ZAR,1,8530,732.0,0.685
+Cape Town,ZAR,2,4373,1300.0,1.216
+Cape Town,ZAR,3,2518,2500.0,2.339
+Cape Town,ZAR,4,1425,4357.0,4.076
+Cape Town,ZAR,5+,861,7314.0,6.842
+Hong Kong,HKD,1,4764,314.0,0.813
+Hong Kong,HKD,2,698,965.0,2.5
+Hong Kong,HKD,3,250,1118.0,2.896
+Hong Kong,HKD,4,87,1280.0,3.316
+Hong Kong,HKD,5+,58,500.0,1.295
+Istanbul,TRY,1,15809,220.0,0.873
+Istanbul,TRY,2,4694,371.0,1.472
+Istanbul,TRY,3,1279,568.0,2.254
+Istanbul,TRY,4,330,888.5,3.526
+Istanbul,TRY,5+,373,594.0,2.357
+Mexico City,MXN,1,12924,500.0,0.753
+Mexico City,MXN,2,4643,1000.0,1.506
+Mexico City,MXN,3,1205,1431.0,2.155
+Mexico City,MXN,4,270,2200.0,3.313
+Mexico City,MXN,5+,214,2289.0,3.447
+New York,USD,1,26076,80.0,0.808
+New York,USD,2,5084,152.0,1.535
+New York,USD,3,1607,200.0,2.02
+New York,USD,4,457,299.0,3.02
+New York,USD,5+,180,487.0,4.919
+Paris,EUR,1,37841,79.0,0.988
+Paris,EUR,2,9622,125.0,1.563
+Paris,EUR,3,2894,200.0,2.5
+Paris,EUR,4,720,300.0,3.75
+Paris,EUR,5+,209,435.0,5.438
+Rio de Janeiro,BRL,1,13866,199.0,0.711
+Rio de Janeiro,BRL,2,6570,414.0,1.479
+Rio de Janeiro,BRL,3,3179,629.0,2.246
+Rio de Janeiro,BRL,4,808,1252.0,4.471
+Rio de Janeiro,BRL,5+,446,2000.0,7.143
+Rome,EUR,1,17914,56.0,0.862
+Rome,EUR,2,6006,84.0,1.292
+Rome,EUR,3,2001,119.0,1.831
+Rome,EUR,4,544,185.5,2.854
+Rome,EUR,5+,308,280.0,4.308
+Sydney,AUD,1,18972,86.0,0.717
+Sydney,AUD,2,7177,180.0,1.5
+Sydney,AUD,3,2933,307.0,2.558
+Sydney,AUD,4,1645,590.0,4.917
+Sydney,AUD,5+,694,822.5,6.854

@@ -1,0 +1,9 @@
+﻿city,review_count_bucket,listings
+Paris,0 (none in extract),7179
+Paris,1,3254
+Paris,2-5,6743
+Paris,6-10,4670
+Paris,11-25,7151
+Paris,26-50,4949
+Paris,51-100,3492
+Paris,100+,2478

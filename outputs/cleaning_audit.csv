@@ -1,0 +1,9 @@
+﻿rule,rows_affected
+price <= 0 -> price_clean = NULL (row kept),113
+extreme price flagged (price_extreme),641
+accommodates = 0 -> NULL,85
+minimum_nights > 365 -> NULL (clean col),96
+maximum_nights > 3650 -> NULL (clean col),53
+"bedrooms missing (kept NULL, flagged)",29435
+listings outside review scope (review_count NULL),239796
+"exact duplicate review rows removed (listing_id, review_id)",0

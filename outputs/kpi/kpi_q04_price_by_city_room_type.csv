@@ -1,0 +1,41 @@
+﻿city,currency_code,room_type,listings_valid_price,median_price,median_ratio_to_city_median
+Bangkok,THB,Hotel room,1019,1275.0,1.159
+Bangkok,THB,Entire place,10623,1192.0,1.084
+Bangkok,THB,Private room,6993,1000.0,0.909
+Bangkok,THB,Shared room,725,450.0,0.409
+Cape Town,ZAR,Hotel room,306,1350.5,1.263
+Cape Town,ZAR,Entire place,14150,1287.5,1.204
+Cape Town,ZAR,Private room,4503,622.0,0.582
+Cape Town,ZAR,Shared room,127,282.0,0.264
+Hong Kong,HKD,Entire place,2589,690.0,1.788
+Hong Kong,HKD,Hotel room,180,450.0,1.166
+Hong Kong,HKD,Private room,3888,300.0,0.777
+Hong Kong,HKD,Shared room,430,186.5,0.483
+Istanbul,TRY,Entire place,12429,350.0,1.389
+Istanbul,TRY,Hotel room,800,325.0,1.29
+Istanbul,TRY,Private room,10605,163.0,0.647
+Istanbul,TRY,Shared room,683,100.0,0.397
+Mexico City,MXN,Hotel room,239,1301.0,1.959
+Mexico City,MXN,Entire place,10548,950.0,1.431
+Mexico City,MXN,Private room,8890,400.0,0.602
+Mexico City,MXN,Shared room,381,300.0,0.452
+New York,USD,Hotel room,271,163.0,1.646
+New York,USD,Entire place,19397,140.0,1.414
+New York,USD,Private room,16630,60.0,0.606
+New York,USD,Shared room,686,45.0,0.455
+Paris,EUR,Hotel room,1334,162.5,2.031
+Paris,EUR,Entire place,55378,82.0,1.025
+Paris,EUR,Private room,7492,53.0,0.662
+Paris,EUR,Shared room,424,34.0,0.425
+Rio de Janeiro,BRL,Entire place,19285,350.0,1.25
+Rio de Janeiro,BRL,Hotel room,92,193.5,0.691
+Rio de Janeiro,BRL,Private room,6619,160.0,0.571
+Rio de Janeiro,BRL,Shared room,612,100.0,0.357
+Rome,EUR,Entire place,17248,77.0,1.185
+Rome,EUR,Hotel room,1270,60.0,0.923
+Rome,EUR,Private room,8923,49.0,0.754
+Rome,EUR,Shared room,200,20.0,0.308
+Sydney,AUD,Entire place,20358,176.0,1.467
+Sydney,AUD,Hotel room,233,149.0,1.242
+Sydney,AUD,Private room,12445,68.0,0.567
+Sydney,AUD,Shared room,594,39.0,0.325

@@ -1,0 +1,2 @@
+﻿city,listings_in_city,listings_with_reviews_in_extract,total_review_records,mean_reviews_per_reviewed_listing,median_reviews_per_reviewed_listing,p90_reviews_per_reviewed_listing,max_reviews_single_listing
+Paris,39916,32737,1048575.0,32.03,13.0,83.0,891

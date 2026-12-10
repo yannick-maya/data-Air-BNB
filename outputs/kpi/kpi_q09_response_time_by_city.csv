@@ -1,0 +1,51 @@
+﻿city,host_response_time,listings,share_in_city_pct
+Bangkok,(missing),8814,45.52
+Bangkok,within an hour,6145,31.74
+Bangkok,within a few hours,1765,9.12
+Bangkok,within a day,1384,7.15
+Bangkok,a few days or more,1253,6.47
+Cape Town,within an hour,7972,41.77
+Cape Town,(missing),5038,26.4
+Cape Town,within a few hours,3015,15.8
+Cape Town,within a day,2124,11.13
+Cape Town,a few days or more,937,4.91
+Hong Kong,within an hour,3098,43.71
+Hong Kong,within a few hours,1338,18.88
+Hong Kong,(missing),1146,16.17
+Hong Kong,within a day,807,11.39
+Hong Kong,a few days or more,698,9.85
+Istanbul,within an hour,9577,39.06
+Istanbul,(missing),8705,35.5
+Istanbul,a few days or more,2209,9.01
+Istanbul,within a few hours,2189,8.93
+Istanbul,within a day,1839,7.5
+Mexico City,within an hour,9393,46.81
+Mexico City,(missing),5619,28.0
+Mexico City,within a few hours,2337,11.65
+Mexico City,within a day,1552,7.73
+Mexico City,a few days or more,1164,5.8
+New York,(missing),18507,50.0
+New York,within an hour,10143,27.4
+New York,within a few hours,3937,10.64
+New York,within a day,3039,8.21
+New York,a few days or more,1386,3.74
+Paris,(missing),41344,63.91
+Paris,within an hour,11778,18.21
+Paris,within a few hours,4700,7.27
+Paris,within a day,4490,6.94
+Paris,a few days or more,2378,3.68
+Rio de Janeiro,within an hour,8792,33.03
+Rio de Janeiro,(missing),8016,30.12
+Rio de Janeiro,within a few hours,4266,16.03
+Rio de Janeiro,within a day,3164,11.89
+Rio de Janeiro,a few days or more,2377,8.93
+Rome,(missing),11402,41.24
+Rome,within an hour,8967,32.43
+Rome,within a few hours,3055,11.05
+Rome,within a day,2724,9.85
+Rome,a few days or more,1499,5.42
+Sydney,(missing),20191,60.04
+Sydney,within an hour,7599,22.6
+Sydney,within a day,2302,6.85
+Sydney,within a few hours,2289,6.81
+Sydney,a few days or more,1249,3.71

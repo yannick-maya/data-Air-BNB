@@ -1,0 +1,131 @@
+﻿city,property_type_group,listings,share_in_city_pct
+Bangkok,Entire apartment,5110,26.39
+Bangkok,Entire condominium,3728,19.26
+Bangkok,Other,3480,17.97
+Bangkok,Private room in apartment,2056,10.62
+Bangkok,Private room in condominium,972,5.02
+Bangkok,Private room in house,770,3.98
+Bangkok,Room in boutique hotel,692,3.57
+Bangkok,Private room in townhouse,580,3.0
+Bangkok,Room in hotel,567,2.93
+Bangkok,Entire house,493,2.55
+Bangkok,Entire serviced apartment,481,2.48
+Bangkok,Private room in bed and breakfast,338,1.75
+Bangkok,Entire loft,94,0.49
+Cape Town,Entire apartment,6564,34.39
+Cape Town,Other,4793,25.11
+Cape Town,Entire house,3525,18.47
+Cape Town,Private room in house,1678,8.79
+Cape Town,Private room in apartment,713,3.74
+Cape Town,Private room in bed and breakfast,463,2.43
+Cape Town,Entire condominium,446,2.34
+Cape Town,Entire serviced apartment,306,1.6
+Cape Town,Entire loft,217,1.14
+Cape Town,Room in boutique hotel,162,0.85
+Cape Town,Private room in townhouse,122,0.64
+Cape Town,Room in hotel,66,0.35
+Cape Town,Private room in condominium,31,0.16
+Hong Kong,Private room in apartment,2301,32.47
+Hong Kong,Entire apartment,1712,24.16
+Hong Kong,Other,1512,21.33
+Hong Kong,Entire condominium,362,5.11
+Hong Kong,Private room in condominium,289,4.08
+Hong Kong,Entire serviced apartment,274,3.87
+Hong Kong,Room in hotel,199,2.81
+Hong Kong,Room in boutique hotel,133,1.88
+Hong Kong,Private room in bed and breakfast,107,1.51
+Hong Kong,Private room in house,95,1.34
+Hong Kong,Entire house,73,1.03
+Hong Kong,Entire loft,22,0.31
+Hong Kong,Private room in townhouse,8,0.11
+Istanbul,Entire apartment,8403,34.27
+Istanbul,Private room in apartment,5524,22.53
+Istanbul,Other,3367,13.73
+Istanbul,Room in boutique hotel,1572,6.41
+Istanbul,Entire serviced apartment,1388,5.66
+Istanbul,Room in hotel,806,3.29
+Istanbul,Entire house,800,3.26
+Istanbul,Private room in house,711,2.9
+Istanbul,Private room in bed and breakfast,592,2.41
+Istanbul,Entire condominium,466,1.9
+Istanbul,Private room in condominium,344,1.4
+Istanbul,Private room in townhouse,313,1.28
+Istanbul,Entire loft,233,0.95
+Mexico City,Entire apartment,7491,37.33
+Mexico City,Private room in apartment,4414,22.0
+Mexico City,Private room in house,2424,12.08
+Mexico City,Other,2077,10.35
+Mexico City,Entire loft,1006,5.01
+Mexico City,Entire condominium,849,4.23
+Mexico City,Entire house,536,2.67
+Mexico City,Private room in condominium,527,2.63
+Mexico City,Room in boutique hotel,229,1.14
+Mexico City,Entire serviced apartment,191,0.95
+Mexico City,Room in hotel,138,0.69
+Mexico City,Private room in bed and breakfast,137,0.68
+Mexico City,Private room in townhouse,46,0.23
+New York,Entire apartment,15506,41.89
+New York,Private room in apartment,12037,32.52
+New York,Other,2448,6.61
+New York,Private room in house,1897,5.13
+New York,Private room in townhouse,1044,2.82
+New York,Entire condominium,983,2.66
+New York,Entire house,949,2.56
+New York,Entire loft,628,1.7
+New York,Private room in condominium,477,1.29
+New York,Room in hotel,371,1.0
+New York,Room in boutique hotel,336,0.91
+New York,Entire serviced apartment,301,0.81
+New York,Private room in bed and breakfast,35,0.09
+Paris,Entire apartment,51581,79.74
+Paris,Private room in apartment,5529,8.55
+Paris,Entire condominium,1789,2.77
+Paris,Room in boutique hotel,1743,2.69
+Paris,Other,1251,1.93
+Paris,Entire loft,1101,1.7
+Paris,Room in hotel,543,0.84
+Paris,Entire house,343,0.53
+Paris,Private room in condominium,315,0.49
+Paris,Entire serviced apartment,175,0.27
+Paris,Private room in bed and breakfast,137,0.21
+Paris,Private room in house,108,0.17
+Paris,Private room in townhouse,75,0.12
+Rio de Janeiro,Entire apartment,15354,57.69
+Rio de Janeiro,Private room in apartment,4148,15.59
+Rio de Janeiro,Other,1551,5.83
+Rio de Janeiro,Entire condominium,1260,4.73
+Rio de Janeiro,Private room in house,1235,4.64
+Rio de Janeiro,Entire house,1142,4.29
+Rio de Janeiro,Entire serviced apartment,597,2.24
+Rio de Janeiro,Entire loft,546,2.05
+Rio de Janeiro,Private room in condominium,459,1.72
+Rio de Janeiro,Private room in bed and breakfast,151,0.57
+Rio de Janeiro,Room in hotel,100,0.38
+Rio de Janeiro,Room in boutique hotel,40,0.15
+Rio de Janeiro,Private room in townhouse,32,0.12
+Rome,Entire apartment,14445,52.25
+Rome,Private room in apartment,4428,16.02
+Rome,Other,2368,8.57
+Rome,Private room in bed and breakfast,2013,7.28
+Rome,Entire condominium,1036,3.75
+Rome,Private room in condominium,807,2.92
+Rome,Room in boutique hotel,606,2.19
+Rome,Entire house,591,2.14
+Rome,Entire loft,583,2.11
+Rome,Private room in house,349,1.26
+Rome,Room in hotel,247,0.89
+Rome,Entire serviced apartment,158,0.57
+Rome,Private room in townhouse,16,0.06
+Sydney,Entire apartment,12823,38.13
+Sydney,Private room in apartment,6172,18.35
+Sydney,Entire house,4821,14.34
+Sydney,Private room in house,4025,11.97
+Sydney,Other,3544,10.54
+Sydney,Private room in townhouse,723,2.15
+Sydney,Entire condominium,331,0.98
+Sydney,Private room in bed and breakfast,265,0.79
+Sydney,Room in boutique hotel,258,0.77
+Sydney,Private room in condominium,241,0.72
+Sydney,Room in hotel,168,0.5
+Sydney,Entire loft,157,0.47
+Sydney,Entire serviced apartment,102,0.3

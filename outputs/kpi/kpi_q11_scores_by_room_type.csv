@@ -1,0 +1,41 @@
+﻿city,room_type,rated_listings,avg_rating,median_rating
+Bangkok,Entire place,7011,93.64,96.0
+Bangkok,Private room,3200,91.91,96.0
+Bangkok,Hotel room,670,91.48,95.0
+Bangkok,Shared room,300,93.1,97.0
+Cape Town,Entire place,10870,94.84,98.0
+Cape Town,Private room,2364,92.76,98.0
+Cape Town,Hotel room,151,91.34,97.0
+Cape Town,Shared room,50,86.82,92.0
+Hong Kong,Private room,1837,88.1,92.0
+Hong Kong,Entire place,1590,91.35,94.0
+Hong Kong,Shared room,197,92.73,95.0
+Hong Kong,Hotel room,154,88.07,90.0
+Istanbul,Entire place,7087,91.42,96.0
+Istanbul,Private room,3580,90.9,98.0
+Istanbul,Hotel room,434,87.33,91.0
+Istanbul,Shared room,128,88.74,100.0
+Mexico City,Entire place,8568,95.23,97.0
+Mexico City,Private room,5571,94.35,98.0
+Mexico City,Shared room,186,92.56,97.0
+Mexico City,Hotel room,159,93.11,97.0
+New York,Entire place,14458,94.51,97.0
+New York,Private room,11636,93.01,96.0
+New York,Shared room,475,91.97,95.0
+New York,Hotel room,208,88.45,91.0
+Paris,Entire place,41739,93.04,95.0
+Paris,Private room,5219,93.61,96.0
+Paris,Hotel room,818,91.74,94.0
+Paris,Shared room,260,90.55,93.0
+Rio de Janeiro,Entire place,12097,94.47,98.0
+Rio de Janeiro,Private room,3687,95.02,100.0
+Rio de Janeiro,Shared room,261,93.08,100.0
+Rio de Janeiro,Hotel room,73,94.21,96.0
+Rome,Entire place,14094,94.07,96.0
+Rome,Private room,5752,92.69,95.0
+Rome,Hotel room,914,90.84,94.0
+Rome,Shared room,133,89.14,93.0
+Sydney,Entire place,14675,93.77,97.0
+Sydney,Private room,7278,92.41,97.0
+Sydney,Shared room,234,87.29,93.0
+Sydney,Hotel room,189,90.57,93.0
