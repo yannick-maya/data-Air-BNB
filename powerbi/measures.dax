@@ -12,33 +12,33 @@ Total Listings = COUNTROWS ( dim_listings )
 Cities Represented = DISTINCTCOUNT ( dim_listings[city] )
 
 Share of Listings % =
-DIVIDE ( [Total Listings], CALCULATE ( [Total Listings], ALLSELECTED ( dim_listings ) ) )
+    DIVIDE ( [Total Listings], CALCULATE ( [Total Listings], ALLSELECTED ( dim_listings ) ) )
 
 Share of Listings in City % =                       -- e.g. share of each room type within the selected city
-DIVIDE ( [Total Listings], CALCULATE ( [Total Listings], ALLSELECTED ( dim_listings[room_type], dim_listings[property_type_group] ) ) )
+    DIVIDE ( [Total Listings], CALCULATE ( [Total Listings], ALLSELECTED ( dim_listings[room_type], dim_listings[property_type_group] ) ) )
 
 // ------------------------------ 2. PRICING (local currency) ------------------------------
 Currency Label =
-IF ( HASONEVALUE ( dim_listings[city] ), SELECTEDVALUE ( dim_listings[currency_code] ), "Select ONE city" )
+    IF ( HASONEVALUE ( dim_listings[city] ), SELECTEDVALUE ( dim_listings[currency_code] ), "Select ONE city" )
 
 Median Price (local) =
-IF ( HASONEVALUE ( dim_listings[city] ), MEDIAN ( dim_listings[price_clean] ), BLANK () )
+    IF ( HASONEVALUE ( dim_listings[city] ), MEDIAN ( dim_listings[price_clean] ), BLANK () )
 
 Mean Price (local) =
-IF ( HASONEVALUE ( dim_listings[city] ), AVERAGE ( dim_listings[price_clean] ), BLANK () )
+    IF ( HASONEVALUE ( dim_listings[city] ), AVERAGE ( dim_listings[price_clean] ), BLANK () )
 
 Median Price excl. Extreme (local) =
-IF ( HASONEVALUE ( dim_listings[city] ),
+    IF ( HASONEVALUE ( dim_listings[city] ),
      CALCULATE ( MEDIAN ( dim_listings[price_clean] ), dim_listings[price_extreme] = FALSE () ), BLANK () )
 
 P25 Price (local) = IF ( HASONEVALUE ( dim_listings[city] ), PERCENTILE.INC ( dim_listings[price_clean], 0.25 ), BLANK () )
 P75 Price (local) = IF ( HASONEVALUE ( dim_listings[city] ), PERCENTILE.INC ( dim_listings[price_clean], 0.75 ), BLANK () )
 
 Price Index vs City Median =                         -- UNITLESS: comparable across cities / currencies
-MEDIAN ( dim_listings[price_ratio_to_city_median] )
+    MEDIAN ( dim_listings[price_ratio_to_city_median] )
 
 Mean-to-Median Ratio (skew) =
-IF ( HASONEVALUE ( dim_listings[city] ), DIVIDE ( AVERAGE ( dim_listings[price_clean] ), MEDIAN ( dim_listings[price_clean] ) ), BLANK () )
+    IF ( HASONEVALUE ( dim_listings[city] ), DIVIDE ( AVERAGE ( dim_listings[price_clean] ), MEDIAN ( dim_listings[price_clean] ) ), BLANK () )
 
 Listings with Valid Price = COUNT ( dim_listings[price_clean] )
 
@@ -58,7 +58,7 @@ Hosts (pseudonymised) = DISTINCTCOUNT ( dim_listings[host_key] )
 Listings per Host (in dataset) = DIVIDE ( [Total Listings], [Hosts (pseudonymised)] )
 
 Multi-listing Host Listings % =
-DIVIDE ( CALCULATE ( COUNTROWS ( dim_listings ), dim_listings[host_is_multi_listing] = TRUE () ), [Total Listings] )
+    DIVIDE ( CALCULATE ( COUNTROWS ( dim_listings ), dim_listings[host_is_multi_listing] = TRUE () ), [Total Listings] )
 
 Avg Host Response Rate = AVERAGE ( dim_listings[host_response_rate] )          -- fraction, format as %
 
@@ -69,10 +69,10 @@ Avg Host Acceptance Rate = AVERAGE ( dim_listings[host_acceptance_rate] )
 Acceptance Rate Coverage % = DIVIDE ( COUNT ( dim_listings[host_acceptance_rate] ), [Total Listings] )
 
 Superhost % =
-DIVIDE ( CALCULATE ( COUNTROWS ( dim_listings ), dim_listings[host_is_superhost] = TRUE () ), COUNT ( dim_listings[host_is_superhost] ) )
+    DIVIDE ( CALCULATE ( COUNTROWS ( dim_listings ), dim_listings[host_is_superhost] = TRUE () ), COUNT ( dim_listings[host_is_superhost] ) )
 
 Identity Verified % =
-DIVIDE ( CALCULATE ( COUNTROWS ( dim_listings ), dim_listings[host_identity_verified] = TRUE () ), COUNT ( dim_listings[host_identity_verified] ) )
+    DIVIDE ( CALCULATE ( COUNTROWS ( dim_listings ), dim_listings[host_identity_verified] = TRUE () ), COUNT ( dim_listings[host_identity_verified] ) )
 
 Instant Bookable % = DIVIDE ( CALCULATE ( COUNTROWS ( dim_listings ), dim_listings[instant_bookable] = TRUE () ), [Total Listings] )
 
@@ -86,7 +86,7 @@ Listings in Review Scope = CALCULATE ( COUNTROWS ( dim_listings ), dim_listings[
 Avg Reviews per Reviewed Listing = DIVIDE ( [Total Review Records], [Listings with Reviews] )
 
 Review Records Same Month PY =
-CALCULATE ( [Total Review Records], DATEADD ( dim_calendar[review_month], -1, YEAR ) )
+    CALCULATE ( [Total Review Records], DATEADD ( dim_calendar[review_month], -1, YEAR ) )
 
 Review Records YoY % = DIVIDE ( [Total Review Records] - [Review Records Same Month PY], [Review Records Same Month PY] )
 
@@ -99,20 +99,20 @@ Rated Listings = COUNT ( dim_listings[review_scores_rating] )
 Rating Coverage % = DIVIDE ( [Rated Listings], [Total Listings] )
 
 Perfect-100 Share of Rated % =
-DIVIDE ( CALCULATE ( COUNTROWS ( dim_listings ), dim_listings[review_scores_rating] = 100 ), [Rated Listings] )
+    DIVIDE ( CALCULATE ( COUNTROWS ( dim_listings ), dim_listings[review_scores_rating] = 100 ), [Rated Listings] )
 
-Avg Sub-score: Cleanliness = AVERAGE ( dim_listings[review_scores_cleanliness] )
-Avg Sub-score: Location    = AVERAGE ( dim_listings[review_scores_location] )
-Avg Sub-score: Value       = AVERAGE ( dim_listings[review_scores_value] )
+    Avg Sub-score: Cleanliness = AVERAGE ( dim_listings[review_scores_cleanliness] )
+    Avg Sub-score: Location    = AVERAGE ( dim_listings[review_scores_location] )
+    Avg Sub-score: Value       = AVERAGE ( dim_listings[review_scores_value] )
 
 // ------------------------------ 5. DATA-QUALITY GUARDRAILS (show on the pages) ------------------------------
 Cities with Review Records =
-CALCULATE ( DISTINCTCOUNT ( dim_city[city] ), dim_city[in_review_file] = TRUE () )
+    CALCULATE ( DISTINCTCOUNT ( dim_city[city] ), dim_city[in_review_file] = TRUE () )
 
 Review Coverage Warning =
-VAR c = [Cities with Review Records]
-RETURN IF ( c < 10, "WARNING: the supplied Reviews file only covers " & c & " of 10 cities and is partial - review KPIs are not comparable across cities.", "" )
+    VAR c = [Cities with Review Records]
+    RETURN IF ( c < 10, "WARNING: the supplied Reviews file only covers " & c & " of 10 cities and is partial - review KPIs are not comparable across cities.", "" )
 
 Price Currency Note =
-IF ( HASONEVALUE ( dim_listings[city] ), "Prices in " & SELECTEDVALUE ( dim_listings[currency_code] ) & " (advertised nightly price, not revenue)",
+    IF ( HASONEVALUE ( dim_listings[city] ), "Prices in " & SELECTEDVALUE ( dim_listings[currency_code] ) & " (advertised nightly price, not revenue)",
      "Prices are in different local currencies - select ONE city to read price values" )

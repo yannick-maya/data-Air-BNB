@@ -1,0 +1,94 @@
+// Paste into Power BI > 'DAX query view', then click 'Update model' (top ribbon).
+// Creates/updates every measure on the _Measures table in one go.
+// Use this _en file (commas) first; use the _fr file (semicolons) only if commas are rejected.
+DEFINE
+    MEASURE '_Measures'[Total Listings] =
+        COUNTROWS ( dim_listings )
+    MEASURE '_Measures'[Cities Represented] =
+        DISTINCTCOUNT ( dim_listings[city] )
+    MEASURE '_Measures'[Share of Listings %] =
+        DIVIDE ( [Total Listings]; CALCULATE ( [Total Listings]; ALLSELECTED ( dim_listings ) ) )
+    MEASURE '_Measures'[Share of Listings in City %] =
+        DIVIDE ( [Total Listings]; CALCULATE ( [Total Listings]; ALLSELECTED ( dim_listings[room_type]; dim_listings[property_type_group] ) ) )
+    MEASURE '_Measures'[Currency Label] =
+        IF ( HASONEVALUE ( dim_listings[city] ); SELECTEDVALUE ( dim_listings[currency_code] ); "Select ONE city" )
+    MEASURE '_Measures'[Median Price (local)] =
+        IF ( HASONEVALUE ( dim_listings[city] ); MEDIAN ( dim_listings[price_clean] ); BLANK () )
+    MEASURE '_Measures'[Mean Price (local)] =
+        IF ( HASONEVALUE ( dim_listings[city] ); AVERAGE ( dim_listings[price_clean] ); BLANK () )
+    MEASURE '_Measures'[Median Price excl. Extreme (local)] =
+        IF ( HASONEVALUE ( dim_listings[city] );
+        CALCULATE ( MEDIAN ( dim_listings[price_clean] ); dim_listings[price_extreme] = FALSE () ); BLANK () )
+    MEASURE '_Measures'[P25 Price (local)] =
+        IF ( HASONEVALUE ( dim_listings[city] ); PERCENTILE.INC ( dim_listings[price_clean]; 0.25 ); BLANK () )
+    MEASURE '_Measures'[P75 Price (local)] =
+        IF ( HASONEVALUE ( dim_listings[city] ); PERCENTILE.INC ( dim_listings[price_clean]; 0.75 ); BLANK () )
+    MEASURE '_Measures'[Price Index vs City Median] =
+        MEDIAN ( dim_listings[price_ratio_to_city_median] )
+    MEASURE '_Measures'[Mean-to-Median Ratio (skew)] =
+        IF ( HASONEVALUE ( dim_listings[city] ); DIVIDE ( AVERAGE ( dim_listings[price_clean] ); MEDIAN ( dim_listings[price_clean] ) ); BLANK () )
+    MEASURE '_Measures'[Listings with Valid Price] =
+        COUNT ( dim_listings[price_clean] )
+    MEASURE '_Measures'[Listings with Invalid Price (<= 0)] =
+        CALCULATE ( COUNTROWS ( dim_listings ); dim_listings[price_valid] = FALSE () )
+    MEASURE '_Measures'[Extreme Price Listings] =
+        CALCULATE ( COUNTROWS ( dim_listings ); dim_listings[price_extreme] = TRUE () )
+    MEASURE '_Measures'[Avg Guests Accommodated] =
+        AVERAGE ( dim_listings[accommodates] )
+    MEASURE '_Measures'[Avg Bedrooms (known only)] =
+        AVERAGE ( dim_listings[bedrooms] )
+    MEASURE '_Measures'[Bedrooms Missing %] =
+        DIVIDE ( CALCULATE ( COUNTROWS ( dim_listings ); dim_listings[bedrooms_missing] = TRUE () ); [Total Listings] )
+    MEASURE '_Measures'[Hosts (pseudonymised)] =
+        DISTINCTCOUNT ( dim_listings[host_key] )
+    MEASURE '_Measures'[Listings per Host (in dataset)] =
+        DIVIDE ( [Total Listings]; [Hosts (pseudonymised)] )
+    MEASURE '_Measures'[Multi-listing Host Listings %] =
+        DIVIDE ( CALCULATE ( COUNTROWS ( dim_listings ); dim_listings[host_is_multi_listing] = TRUE () ); [Total Listings] )
+    MEASURE '_Measures'[Avg Host Response Rate] =
+        AVERAGE ( dim_listings[host_response_rate] )
+    MEASURE '_Measures'[Response Rate Coverage %] =
+        DIVIDE ( COUNT ( dim_listings[host_response_rate] ); [Total Listings] )
+    MEASURE '_Measures'[Avg Host Acceptance Rate] =
+        AVERAGE ( dim_listings[host_acceptance_rate] )
+    MEASURE '_Measures'[Acceptance Rate Coverage %] =
+        DIVIDE ( COUNT ( dim_listings[host_acceptance_rate] ); [Total Listings] )
+    MEASURE '_Measures'[Superhost %] =
+        DIVIDE ( CALCULATE ( COUNTROWS ( dim_listings ); dim_listings[host_is_superhost] = TRUE () ); COUNT ( dim_listings[host_is_superhost] ) )
+    MEASURE '_Measures'[Identity Verified %] =
+        DIVIDE ( CALCULATE ( COUNTROWS ( dim_listings ); dim_listings[host_identity_verified] = TRUE () ); COUNT ( dim_listings[host_identity_verified] ) )
+    MEASURE '_Measures'[Instant Bookable %] =
+        DIVIDE ( CALCULATE ( COUNTROWS ( dim_listings ); dim_listings[instant_bookable] = TRUE () ); [Total Listings] )
+    MEASURE '_Measures'[Total Review Records] =
+        SUM ( fact_reviews_monthly[review_count] )
+    MEASURE '_Measures'[Listings with Reviews] =
+        CALCULATE ( DISTINCTCOUNT ( fact_reviews_monthly[listing_id] ) )
+    MEASURE '_Measures'[Listings in Review Scope] =
+        CALCULATE ( COUNTROWS ( dim_listings ); dim_listings[in_review_scope] = TRUE () )
+    MEASURE '_Measures'[Avg Reviews per Reviewed Listing] =
+        DIVIDE ( [Total Review Records]; [Listings with Reviews] )
+    MEASURE '_Measures'[Review Records Same Month PY] =
+        CALCULATE ( [Total Review Records]; DATEADD ( dim_calendar[review_month]; -1; YEAR ) )
+    MEASURE '_Measures'[Review Records YoY %] =
+        DIVIDE ( [Total Review Records] - [Review Records Same Month PY]; [Review Records Same Month PY] )
+    MEASURE '_Measures'[Avg Overall Rating (0-100)] =
+        AVERAGE ( dim_listings[review_scores_rating] )
+    MEASURE '_Measures'[Median Overall Rating] =
+        MEDIAN ( dim_listings[review_scores_rating] )
+    MEASURE '_Measures'[Rated Listings] =
+        COUNT ( dim_listings[review_scores_rating] )
+    MEASURE '_Measures'[Rating Coverage %] =
+        DIVIDE ( [Rated Listings]; [Total Listings] )
+    MEASURE '_Measures'[Perfect-100 Share of Rated %] =
+        DIVIDE ( CALCULATE ( COUNTROWS ( dim_listings ); dim_listings[review_scores_rating] = 100 ); [Rated Listings] )
+        Avg Sub-score: Cleanliness = AVERAGE ( dim_listings[review_scores_cleanliness] )
+        Avg Sub-score: Location    = AVERAGE ( dim_listings[review_scores_location] )
+        Avg Sub-score: Value       = AVERAGE ( dim_listings[review_scores_value] )
+    MEASURE '_Measures'[Cities with Review Records] =
+        CALCULATE ( DISTINCTCOUNT ( dim_city[city] ); dim_city[in_review_file] = TRUE () )
+    MEASURE '_Measures'[Review Coverage Warning] =
+        VAR c = [Cities with Review Records]
+        RETURN IF ( c < 10; "WARNING: the supplied Reviews file only covers " & c & " of 10 cities and is partial - review KPIs are not comparable across cities."; "" )
+    MEASURE '_Measures'[Price Currency Note] =
+        IF ( HASONEVALUE ( dim_listings[city] ); "Prices in " & SELECTEDVALUE ( dim_listings[currency_code] ) & " (advertised nightly price; not revenue)";
+        "Prices are in different local currencies - select ONE city to read price values" )
