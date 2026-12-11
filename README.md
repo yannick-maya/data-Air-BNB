@@ -27,7 +27,7 @@ screenshots/         dashboard screenshots (to add from Power BI)
 Datasets and generated tables are deliberately excluded from Git (hundreds of MB). They are rebuilt by the pipeline.
 
 ## Tools
-Python 3.10+, DuckDB, pandas, matplotlib, SQL, Power BI Desktop (Power Query + DAX). **No Excel** (brief section 8).
+Python 3.10+ (tested end-to-end on 3.14.7 with the pinned versions in `requirements.txt`), DuckDB, pandas, matplotlib, SQL, Power BI Desktop (Power Query + DAX). **No Excel** (brief section 8).
 
 ## Setup and run
 ```bash
