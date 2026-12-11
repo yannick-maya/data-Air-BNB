@@ -17,13 +17,13 @@
 - Prices are *advertised* nightly prices in local currency. They are not revenue, profit, occupancy or bookings.
 - Review records measure *review activity*, not satisfaction. There is no review text.
 - Listing-level ratings come from Listings.csv and are saturated and missing for 32.7% of listings.
-- The delivered Reviews file is a truncated Paris-only extract (see `data_quality_assessment.md`), so cross-city review comparisons are not possible yet.
+- The Reviews file is complete (5,373,143 records, 10 cities, 2008-11-16 to 2021-03-01); 2021 covers only three months. An earlier Paris-only export truncated at the Excel row limit was discarded (see `data_quality_assessment.md`).
 - Findings are statistical associations, never causal explanations.
 
 ## Task 3 - Success criteria (measurable, tied to the Data Analytics track)
 | # | Criterion | How it is measured | Target | Evidence |
 |---|---|---|---|---|
-| S1 | KPI accuracy | Independent recomputation of key figures in pandas vs the DuckDB model, then vs Power BI cards | 100% of checks match (76 pipeline checks, plus the Power BI test list) | `outputs/validation_results.csv`, `docs/validation_evidence.md` |
+| S1 | KPI accuracy | Independent recomputation of key figures in pandas vs the DuckDB model, then vs Power BI cards | 100% of checks match (77 pipeline checks, plus the Power BI test list) | `outputs/validation_results.csv`, `docs/validation_evidence.md` |
 | S2 | Count reconciliation | Sum of listings by city = 279,712; sum of monthly review counts = total review records; listing-level review counts sum to the same total | Difference = 0 | Validation V01 to V07 |
 | S3 | Filters behave | Totals and shares change correctly under city / room type / property filters; price visuals never aggregate across currencies | 10 of 10 filter tests pass | `docs/validation_evidence.md` section 3 |
 | S4 | Data-quality transparency | Every known issue is detected, quantified and has a documented treatment; every limitation is visible in the dashboard | 100% of the issues of the brief covered (currency, missing values, duplicate review_id, no occupancy/revenue) | `data_quality_assessment.md`, `decisions_log.md`, dashboard text boxes |

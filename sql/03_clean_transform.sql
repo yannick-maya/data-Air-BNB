@@ -67,15 +67,15 @@ SELECT DISTINCT
              try_strptime(date, '%Y-%m-%d'))::DATE AS review_date
 FROM raw_reviews;
 
--- Review-extract coverage: which cities actually have review records?
+-- Review-file coverage: which cities actually have review records?
 CREATE OR REPLACE TABLE ref_review_coverage AS
 SELECT l.city, count(*) AS review_rows, count(DISTINCT r.listing_id) AS listings_with_reviews
 FROM stg_reviews r JOIN stg_listings l USING (listing_id)
 GROUP BY l.city;
 
--- Scope of the Reviews extract. If the file has fewer rows than the brief states (5,373,143) it is treated as TRUNCATED:
+-- Review-scope guard. If the supplied file has fewer rows than the brief states (5,373,143) it is treated as PARTIAL:
 -- the file then reliably describes only listings with listing_id <= max listing_id present in Reviews, in cities present in Reviews.
--- Evidence (docs/data_quality_assessment.md): inside that scope every listing with a rating has >= 1 review; above it none has.
+-- With the complete file this guard is inactive (is_complete_file = TRUE).
 CREATE OR REPLACE TABLE ref_review_scope AS
 SELECT (SELECT count(*) FROM raw_reviews) >= 5373143 AS is_complete_file,
        (SELECT max(listing_id) FROM stg_reviews)      AS max_reviewed_listing_id;
@@ -165,7 +165,7 @@ SELECT
     s.review_scores_rating, s.review_scores_accuracy, s.review_scores_cleanliness, s.review_scores_checkin,
     s.review_scores_communication, s.review_scores_location, s.review_scores_value,
     (s.review_scores_rating IS NOT NULL)                           AS has_review_score,
-    -- ---------- review activity (from Reviews.csv extract) ----------
+    -- ---------- review activity (from Reviews.csv) ----------
     -- NULL (= unknown, NOT zero) when the listing lies outside the scope covered by the supplied Reviews file
     CASE WHEN sc.is_complete_file OR (cov.city IS NOT NULL AND s.listing_id <= sc.max_reviewed_listing_id)
          THEN coalesce(rs.review_count, 0) END             AS review_count,

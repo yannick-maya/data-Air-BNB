@@ -40,9 +40,9 @@ fig.tight_layout(); fig.savefig(F / "fig3_price_ratio_by_capacity.png"); plt.clo
 # 4 reviews over time
 d = rd("kpi_q08_reviews_by_month"); d["review_month"] = pd.to_datetime(d.review_month)
 fig, ax = plt.subplots(figsize=(8, 3.8)); ax.plot(d.review_month, d.review_records, color=C1, lw=1.5)
-ax.axvspan(pd.Timestamp("2019-07-01"), d.review_month.max(), color="grey", alpha=.12)
-ax.text(pd.Timestamp("2019-08-01"), d.review_records.max() * .93, "Unreliable zone:\nextract truncated\n(listings after ~2019\nare missing)", fontsize=7.5, va="top")
-ax.set_title("Monthly review records in the supplied extract (Paris only, partial)"); ax.set_ylabel("Review records")
+ax.axvspan(pd.Timestamp("2020-03-01"), d.review_month.max(), color="grey", alpha=.12)
+ax.text(pd.Timestamp("2020-04-01"), d.review_records.max() * .93, "COVID-19 period\n(2021 covers 3 months only)", fontsize=7.5, va="top")
+ax.set_title("Monthly review records, 10 cities (complete Reviews file)"); ax.set_ylabel("Review records")
 fig.tight_layout(); fig.savefig(F / "fig4_reviews_over_time.png"); plt.close(fig)
 
 # 5 host indicators

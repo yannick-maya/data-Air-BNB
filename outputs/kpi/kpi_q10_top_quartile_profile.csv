@@ -9,8 +9,8 @@ Bangkok,has_pool,55.8,50.6,1.1,19360
 Bangkok,has_wifi,86.8,87.0,1.0,19360
 Bangkok,has_elevator,55.6,56.7,0.98,19360
 Bangkok,has_air_conditioning,93.8,96.8,0.97,19360
-Bangkok,instant_bookable,56.7,61.2,0.93,19360
 Bangkok,has_workspace,64.2,68.9,0.93,19360
+Bangkok,instant_bookable,56.7,61.2,0.93,19360
 Bangkok,has_washer,64.8,70.8,0.91,19360
 Bangkok,host_is_superhost,17.4,20.9,0.83,19359
 Cape Town,sleeps_4_plus,89.7,35.8,2.51,19086
@@ -78,8 +78,8 @@ New York,amenities_30_plus,23.4,14.9,1.57,36984
 New York,has_washer,57.4,37.0,1.55,36984
 New York,has_air_conditioning,92.0,83.0,1.11,36984
 New York,has_workspace,67.7,63.5,1.07,36984
-New York,has_kitchen,93.5,90.0,1.04,36984
 New York,has_free_parking,7.9,7.6,1.04,36984
+New York,has_kitchen,93.5,90.0,1.04,36984
 New York,has_wifi,97.1,97.1,1.0,36984
 New York,instant_bookable,29.3,30.0,0.97,36984
 New York,host_is_superhost,17.6,19.3,0.92,36966
@@ -125,16 +125,16 @@ Rome,has_wifi,94.7,94.0,1.01,27641
 Rome,has_workspace,68.2,69.7,0.98,27641
 Rome,host_is_superhost,25.5,26.0,0.98,27630
 Rome,has_free_parking,9.3,11.1,0.85,27641
-Sydney,two_plus_bedrooms,82.6,24.6,3.36,31421
 Sydney,sleeps_4_plus,80.2,23.9,3.36,33630
+Sydney,two_plus_bedrooms,82.6,24.6,3.36,31421
 Sydney,entire_place,91.5,50.2,1.82,33630
 Sydney,amenities_30_plus,28.9,16.5,1.75,33630
 Sydney,has_pool,23.4,15.5,1.51,33630
 Sydney,has_free_parking,56.1,38.6,1.45,33630
 Sydney,has_air_conditioning,56.8,42.7,1.33,33630
 Sydney,has_workspace,62.9,60.4,1.04,33630
-Sydney,has_wifi,93.9,91.1,1.03,33630
 Sydney,has_washer,90.4,88.0,1.03,33630
+Sydney,has_wifi,93.9,91.1,1.03,33630
 Sydney,has_kitchen,93.2,92.6,1.01,33630
 Sydney,host_is_superhost,12.1,12.1,1.0,33596
 Sydney,instant_bookable,32.0,39.4,0.81,33630

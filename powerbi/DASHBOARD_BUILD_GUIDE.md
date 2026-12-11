@@ -62,15 +62,14 @@ Add a **Reset filters bookmark** button on every page.
 ## 5. Page 4 - Review Activity and Listing Scores
 | Visual | Fields |
 |---|---|
-| Card (red) | `[Review Coverage Warning]` - keep visible; it explains why only Paris shows review volumes |
-| Cards | `[Total Review Records]`, `[Listings with Reviews]`, `[Avg Reviews per Reviewed Listing]` |
-| Line chart | Axis `dim_calendar[year_month]`, Values `[Total Review Records]` |
-| Column | Axis `dim_calendar[month_name]` (sorted by `month_number`), Values `[Total Review Records]`, filter `year` 2015-2018 (seasonality) |
+| Cards | `[Total Review Records]` (5,373,143), `[Listings with Reviews]` (193,556), `[Avg Reviews per Reviewed Listing]` (27.8), `[Cities with Review Records]` (10) |
+| Line chart | Axis `dim_calendar[year_month]`, Values `[Total Review Records]`; annotate that 2021 covers three months only |
+| Column | Axis `dim_calendar[month_name]` (sorted by `month_number`), Values `[Total Review Records]`, filter `year` 2015-2019 (complete years before COVID-19) |
 | Bar (Top 10) | Axis `listing_id`, Values `[Total Review Records]` (Top N = 10) |
 | Bar | Axis `city`, Values `[Avg Overall Rating (0-100)]`, plus `[Rating Coverage %]` in tooltip - all 10 cities (ratings live in Listings) |
 | Bar | Axis `property_type_group`, Values `[Avg Overall Rating (0-100)]` |
-| Scatter | X `dim_listings[review_count]`, Y `dim_listings[review_scores_rating]`, Details `listing_id` (filter `in_review_scope` = TRUE; log axis X) |
-| Text box | "Review records show activity, not satisfaction. 'Rating' is the listing-level aggregate from Listings.csv." |
+| Scatter | X `dim_listings[review_count]`, Y `dim_listings[review_scores_rating]`, Details `listing_id` (log axis X) |
+| Text box | "Review records show activity, not satisfaction. 'Rating' is the listing-level aggregate from Listings.csv. 2021 covers three months only." |
 
 ## 6. Quality checklist before screenshots
 - [ ] Every page has a title, a data-limitation text box and the synced slicers.

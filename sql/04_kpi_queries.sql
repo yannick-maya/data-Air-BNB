@@ -7,28 +7,28 @@ CREATE OR REPLACE TABLE kpi_q01_listings_by_city AS
 SELECT rank() OVER (ORDER BY count(*) DESC) AS rank, city, country, currency_code,
        count(*) AS listings,
        round(100.0 * count(*) / sum(count(*)) OVER (), 2) AS share_of_listings_pct
-FROM dim_listings GROUP BY city, country, currency_code ORDER BY listings DESC;
+FROM dim_listings GROUP BY city, country, currency_code ORDER BY listings DESC, city;
 
 -- Q2 ------------------------------------------------------------------------------------------
 CREATE OR REPLACE TABLE kpi_q02_room_type_by_city AS
 SELECT city, room_type, count(*) AS listings,
        round(100.0 * count(*) / sum(count(*)) OVER (PARTITION BY city), 2) AS share_in_city_pct
-FROM dim_listings GROUP BY city, room_type ORDER BY city, listings DESC;
+FROM dim_listings GROUP BY city, room_type ORDER BY city, listings DESC, room_type;
 
 CREATE OR REPLACE TABLE kpi_q02_room_type_overall AS
 SELECT room_type, count(*) AS listings, round(100.0 * count(*) / sum(count(*)) OVER (), 2) AS share_pct
-FROM dim_listings GROUP BY room_type ORDER BY listings DESC;
+FROM dim_listings GROUP BY room_type ORDER BY listings DESC, room_type;
 
 -- Q3 ------------------------------------------------------------------------------------------
 CREATE OR REPLACE TABLE kpi_q03_property_type_overall AS
 SELECT property_type, count(*) AS listings, round(100.0 * count(*) / sum(count(*)) OVER (), 2) AS share_pct,
        count(DISTINCT city) AS cities_present
-FROM dim_listings GROUP BY property_type ORDER BY listings DESC;
+FROM dim_listings GROUP BY property_type ORDER BY listings DESC, property_type;
 
 CREATE OR REPLACE TABLE kpi_q03_property_type_by_city AS
 SELECT city, property_type_group, count(*) AS listings,
        round(100.0 * count(*) / sum(count(*)) OVER (PARTITION BY city), 2) AS share_in_city_pct
-FROM dim_listings GROUP BY city, property_type_group ORDER BY city, listings DESC;
+FROM dim_listings GROUP BY city, property_type_group ORDER BY city, listings DESC, property_type_group;
 
 -- Q4 : advertised price within each city, LOCAL currency ----------------------------------------
 CREATE OR REPLACE TABLE kpi_q04_price_by_city AS
@@ -47,14 +47,14 @@ SELECT city, currency_code,
        round(quantile_cont(price_clean, 0.50) FILTER (WHERE NOT price_extreme), 2) AS median_price_excl_extreme,
        round(avg(price_clean) FILTER (WHERE NOT price_extreme), 2) AS mean_price_excl_extreme,
        round(avg(price_clean) / quantile_cont(price_clean, 0.50), 3) AS mean_to_median_ratio
-FROM dim_listings GROUP BY city, currency_code ORDER BY listings DESC;
+FROM dim_listings GROUP BY city, currency_code ORDER BY listings DESC, city;
 
 CREATE OR REPLACE TABLE kpi_q04_price_by_city_room_type AS
 SELECT city, currency_code, room_type, count(price_clean) AS listings_valid_price,
        round(quantile_cont(price_clean, 0.50), 2) AS median_price,
        round(quantile_cont(price_clean, 0.50) / max(m.price_median), 3) AS median_ratio_to_city_median
 FROM dim_listings d JOIN ref_city_price_stats m USING (city)
-GROUP BY city, currency_code, room_type ORDER BY city, median_price DESC;
+GROUP BY city, currency_code, room_type ORDER BY city, median_price DESC, room_type;
 
 -- Q5 : neighbourhood concentration (district is populated for New York only) --------------------
 CREATE OR REPLACE TABLE kpi_q05_top_neighbourhoods AS
@@ -62,7 +62,7 @@ WITH n AS (
   SELECT city, neighbourhood, count(*) AS listings,
          round(quantile_cont(price_clean, 0.5), 2) AS median_price_local
   FROM dim_listings GROUP BY city, neighbourhood),
-r AS (SELECT *, row_number() OVER (PARTITION BY city ORDER BY listings DESC) AS rank_in_city,
+r AS (SELECT *, row_number() OVER (PARTITION BY city ORDER BY listings DESC, neighbourhood) AS rank_in_city,
              round(100.0 * listings / sum(listings) OVER (PARTITION BY city), 2) AS share_in_city_pct FROM n)
 SELECT * FROM r WHERE rank_in_city <= 10 ORDER BY city, rank_in_city;
 
@@ -70,7 +70,7 @@ CREATE OR REPLACE TABLE kpi_q05_district_completeness AS
 SELECT city, count(*) AS listings, count(district) AS listings_with_district,
        round(100.0 * count(district) / count(*), 2) AS district_completeness_pct,
        count(DISTINCT neighbourhood) AS distinct_neighbourhoods
-FROM dim_listings GROUP BY city ORDER BY listings DESC;
+FROM dim_listings GROUP BY city ORDER BY listings DESC, city;
 
 -- Q6 : highest listing-level review scores -------------------------------------------------------
 CREATE OR REPLACE TABLE kpi_q06_score_saturation_by_city AS
@@ -80,7 +80,7 @@ SELECT city, count(*) AS listings, count(review_scores_rating) AS listings_with_
        round(100.0 * count(*) FILTER (WHERE review_scores_rating = 100) / nullif(count(review_scores_rating),0), 2) AS pct_of_rated_listings_at_100,
        round(avg(review_scores_rating), 2) AS avg_rating,
        round(quantile_cont(review_scores_rating, 0.5), 1) AS median_rating
-FROM dim_listings GROUP BY city ORDER BY listings DESC;
+FROM dim_listings GROUP BY city ORDER BY listings DESC, city;
 
 -- Top 25 : rating desc, then mean of the six sub-scores, then listing_id (deterministic). Many listings tie at 100.
 CREATE OR REPLACE TABLE kpi_q06_top_rated_listings AS
@@ -95,7 +95,7 @@ WHERE review_scores_rating IS NOT NULL AND review_scores_accuracy IS NOT NULL AN
 ORDER BY review_scores_rating DESC, mean_sub_score DESC, listing_id
 LIMIT 25;
 
--- Q7 : number of reviews per listing (Reviews extract) -------------------------------------------
+-- Q7 : number of reviews per listing (Reviews file) ----------------------------------------------
 CREATE OR REPLACE TABLE kpi_q07_reviews_per_listing_summary AS
 SELECT city, count(*) AS listings_in_city,
        count(*) FILTER (WHERE review_count > 0) AS listings_with_reviews,
@@ -104,7 +104,7 @@ SELECT city, count(*) AS listings_in_city,
        quantile_cont(review_count, 0.5) FILTER (WHERE review_count > 0) AS median_reviews_per_reviewed_listing,
        quantile_cont(review_count, 0.9) FILTER (WHERE review_count > 0) AS p90_reviews_per_reviewed_listing,
        max(review_count) AS max_reviews_single_listing
-FROM dim_listings WHERE in_review_scope GROUP BY city;
+FROM dim_listings WHERE in_review_scope GROUP BY city ORDER BY city;
 
 CREATE OR REPLACE TABLE kpi_q07_review_count_buckets AS
 SELECT city,
@@ -133,9 +133,9 @@ WITH y AS (SELECT year(review_month) AS year, sum(review_count) AS review_record
 SELECT *, round(100.0 * (review_records - lag(review_records) OVER (ORDER BY year)) / lag(review_records) OVER (ORDER BY year), 1) AS yoy_change_pct
 FROM y ORDER BY year;
 
-CREATE OR REPLACE TABLE kpi_q08_seasonality AS   -- average share of the year's reviews by calendar month, 2015-2018 only: later years are affected by the truncation of the Reviews extract
+CREATE OR REPLACE TABLE kpi_q08_seasonality AS   -- average share of the year's reviews by calendar month, 2015-2019 (complete years before the COVID-19 drop)
 WITH m AS (SELECT year(review_month) AS y, month(review_month) AS mo, sum(review_count) AS n FROM fact_reviews_monthly
-           WHERE year(review_month) BETWEEN 2015 AND 2018 GROUP BY 1, 2),
+           WHERE year(review_month) BETWEEN 2015 AND 2019 GROUP BY 1, 2),
 s AS (SELECT y, mo, 100.0 * n / sum(n) OVER (PARTITION BY y) AS share FROM m)
 SELECT mo AS month_number, round(avg(share), 2) AS avg_share_of_year_pct FROM s GROUP BY mo ORDER BY mo;
 
@@ -151,12 +151,12 @@ SELECT city, count(*) AS listings, count(DISTINCT host_key) AS hosts_in_dataset,
        round(100.0 * count(*) FILTER (WHERE host_is_superhost) / nullif(count(host_is_superhost), 0), 2) AS superhost_pct,
        round(100.0 * count(*) FILTER (WHERE host_identity_verified) / nullif(count(host_identity_verified), 0), 2) AS identity_verified_pct,
        round(100.0 * count(*) FILTER (WHERE instant_bookable) / count(*), 2) AS instant_bookable_pct
-FROM dim_listings GROUP BY city ORDER BY listings DESC;
+FROM dim_listings GROUP BY city ORDER BY listings DESC, city;
 
 CREATE OR REPLACE TABLE kpi_q09_response_time_by_city AS
 SELECT city, coalesce(host_response_time, '(missing)') AS host_response_time, count(*) AS listings,
        round(100.0 * count(*) / sum(count(*)) OVER (PARTITION BY city), 2) AS share_in_city_pct
-FROM dim_listings GROUP BY 1, 2 ORDER BY city, listings DESC;
+FROM dim_listings GROUP BY 1, 2 ORDER BY city, listings DESC, host_response_time;
 
 CREATE OR REPLACE TABLE kpi_q09_listings_per_host_distribution AS
 SELECT CASE WHEN n = 1 THEN '1' WHEN n <= 5 THEN '2-5' WHEN n <= 20 THEN '6-20' ELSE '21+' END AS listings_per_host_band,
@@ -214,18 +214,18 @@ FROM f
 UNPIVOT (v FOR feature IN (entire_place, sleeps_4_plus, two_plus_bedrooms, has_air_conditioning, has_wifi, has_kitchen,
                            has_washer, has_workspace, has_elevator, has_free_parking, has_pool, host_is_superhost,
                            instant_bookable, amenities_30_plus))
-GROUP BY city, feature ORDER BY city, lift DESC;
+GROUP BY city, feature ORDER BY city, lift DESC, feature;
 
 -- Q11 : listing-level review scores by property / room type / city ------------------------------------
 CREATE OR REPLACE TABLE kpi_q11_scores_by_room_type AS
 SELECT city, room_type, count(review_scores_rating) AS rated_listings, round(avg(review_scores_rating), 2) AS avg_rating,
        round(quantile_cont(review_scores_rating, 0.5), 1) AS median_rating
-FROM dim_listings GROUP BY city, room_type ORDER BY city, rated_listings DESC;
+FROM dim_listings GROUP BY city, room_type ORDER BY city, rated_listings DESC, room_type;
 
 CREATE OR REPLACE TABLE kpi_q11_scores_by_property_type AS
 SELECT property_type_group, count(review_scores_rating) AS rated_listings, round(avg(review_scores_rating), 2) AS avg_rating,
        round(quantile_cont(review_scores_rating, 0.5), 1) AS median_rating
-FROM dim_listings GROUP BY 1 HAVING count(review_scores_rating) >= 100 ORDER BY avg_rating DESC;
+FROM dim_listings GROUP BY 1 HAVING count(review_scores_rating) >= 100 ORDER BY avg_rating DESC, property_type_group;
 
 CREATE OR REPLACE TABLE kpi_q11_subscores_by_city AS
 SELECT city, round(avg(review_scores_accuracy), 2) AS accuracy, round(avg(review_scores_cleanliness), 2) AS cleanliness,
@@ -242,4 +242,4 @@ SELECT city, count(*) AS listings, round(corr(rn, rs), 3) AS spearman_reviews_vs
        round(avg(s) FILTER (WHERE n <= 5), 2) AS avg_rating_1_to_5_reviews,
        round(avg(s) FILTER (WHERE n BETWEEN 6 AND 25), 2) AS avg_rating_6_to_25_reviews,
        round(avg(s) FILTER (WHERE n > 25), 2) AS avg_rating_over_25_reviews
-FROM r GROUP BY city;
+FROM r GROUP BY city ORDER BY city;
