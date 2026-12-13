@@ -1,5 +1,7 @@
 # Final submission checklist (deadline: Thursday 23:59 WAT, official Week 1 form; aim to submit by 18:00)
 
+> Week 1 was submitted with the official form. This file is kept as the historical record of the Week 1 deliverables.
+
 ## Required deliverables (Track A)
 - [x] 1. Power BI `.pbix` -> `powerbi/Airbnb_Market_Intelligence.pbix`
 - [x] 2. SQL / Python preparation scripts -> `sql/`, `run_pipeline.py`, `scripts/`
