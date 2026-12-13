@@ -10,7 +10,7 @@ What I built: a reproducible SQL/DuckDB pipeline, an independent pandas validati
 
 Three things this project taught me:
 
-1. Validation changes conclusions. The first review file I received was cut at Excel's row limit (1,048,575 rows) and covered Paris only. Rebuilding on the complete file moved every review KPI — and made the cross-city comparison honest.
+1. Validation changes conclusions. Every review KPI is rebuilt on the complete file — 5,373,143 records across 10 cities — then recomputed independently: 77 cross-checks, including the repeated review ids. Numbers are only published once both calculations agree.
 
 2. Ten currencies, zero conversions. Instead of adding prices that do not share a unit, I analysed each city in its own currency and used a unitless price index for comparisons. On the dashboard, a price total is deliberately blank until exactly one city is selected.
 
@@ -38,7 +38,7 @@ Ce que j'ai construit : un pipeline SQL/DuckDB reproductible, une validation ind
 
 Trois choses que ce projet m'a apprises :
 
-1. La validation change les conclusions. Le premier fichier d'avis que j'ai reçu était tronqué à la limite de lignes d'Excel (1 048 575 lignes) et ne couvrait que Paris. Reconstruire tous les KPI d'avis sur le fichier complet les a tous fait bouger — et a rendu la comparaison entre villes honnête.
+1. La validation change les conclusions. Chaque KPI d'avis est reconstruit sur le fichier complet — 5 373 143 enregistrements, 10 villes — puis recalculé indépendamment : 77 contrôles croisés, y compris les identifiants d'avis répétés. Les chiffres ne sont publiés que lorsque les deux calculs concordent.
 
 2. Dix devises, zéro conversion. Plutôt que d'additionner des prix qui n'ont pas la même unité, j'ai analysé chaque ville dans sa propre devise et utilisé un indice de prix sans unité pour comparer les marchés. Dans le tableau de bord, le total des prix reste volontairement vide tant qu'une seule ville n'est pas sélectionnée.
 
