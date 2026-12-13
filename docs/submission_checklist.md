@@ -21,7 +21,7 @@
 
 ## Professional development
 - [x] GitHub repository updated (raw CSVs and the `.duckdb` file excluded via `.gitignore`)
-- [ ] LinkedIn post, tag AnalystLab Africa, #AnalystLabAfrica
+- [x] LinkedIn post, tag AnalystLab Africa, #AnalystLabAfrica (published with 3 dashboard screenshots)
 - [ ] X post, tag @analystlabafric, #AnalystLabAfrica
 
 ## Last checks
