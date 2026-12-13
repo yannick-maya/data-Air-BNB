@@ -97,3 +97,6 @@ DEFINE
     MEASURE '_Measures'[Price Currency Note] =
         IF ( HASONEVALUE ( dim_listings[city] ), "Prices in " & SELECTEDVALUE ( dim_listings[currency_code] ) & " (advertised nightly price, not revenue)",
         "Prices are in different local currencies - select ONE city to read price values" )
+
+EVALUATE
+ROW ( "measures_defined", 45 )

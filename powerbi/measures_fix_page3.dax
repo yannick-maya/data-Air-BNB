@@ -23,3 +23,6 @@ DEFINE
 
     MEASURE '_Measures'[Avg Sub-score: Value] =
         AVERAGE ( dim_listings[review_scores_value] )
+
+EVALUATE
+ROW ( "measures_defined", 6 )
