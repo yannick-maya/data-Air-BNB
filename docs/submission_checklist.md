@@ -14,8 +14,8 @@
 - [x] Source code, SQL, dashboard assets
 - [x] Evidence of inspection, validation, testing (pipeline side: 77/77 checks; dashboard side: 14/14 tests, 22/22 assertions)
 - [x] Findings and recommendations -> `docs/executive_summary.md`
-- [ ] Contribution and collaboration evidence -> `docs/contribution_and_feedback_log.md` (pre-filled, user fields to confirm)
-- [ ] Record of improvements after feedback (same file)
+- [x] Contribution and collaboration evidence -> `docs/contribution_and_feedback_log.md` (independent work; no cross-track exchange)
+- [x] Record of improvements (same file: self-driven changes traceable in Git; statement that no external feedback was received)
 - [ ] 5-10 minute recorded presentation -> script in `docs/presentation_script.md`
 - [x] Clean folder and file names; a reviewer can reproduce the work (pipeline re-runs deterministically; `.pbix` and screenshots included)
 
