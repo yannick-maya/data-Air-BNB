@@ -4,19 +4,17 @@
 
 **Final post (copy-paste):**
 
-Week 1 of the @AnalystLab Africa Experience Lab — Airbnb market intelligence on 279,712 listings and 5,373,143 review records across 10 cities.
+Week 1 of the @AnalystLab Africa Experience Lab — Airbnb market intelligence built from 279,712 listings and 5,373,143 review records across 10 cities.
 
-What I built: a reproducible SQL/DuckDB pipeline, an independent pandas validation (77/77 checks), a star-schema Power BI model, and a 4-page dashboard covering supply, advertised prices, host indicators and review activity.
+The project in three blocks:
 
-Three things this project taught me:
+- Preparation: a reproducible SQL/DuckDB pipeline that loads the raw files, cleans them and builds a star schema (a monthly review fact table plus listing, city and calendar dimensions).
 
-1. Validation changes conclusions. Every review KPI is rebuilt on the complete file — 5,373,143 records across 10 cities — then recomputed independently: 77 cross-checks, including the repeated review ids. Numbers are only published once both calculations agree.
+- Analysis: 12 KPI families covering supply, advertised prices, host behaviour and review activity, with two guardrails. Prices stay in their local currency (no conversion, and a price total is deliberately blank until exactly one city is selected), and missing values are never turned into zeros.
 
-2. Ten currencies, zero conversions. Instead of adding prices that do not share a unit, I analysed each city in its own currency and used a unitless price index for comparisons. On the dashboard, a price total is deliberately blank until exactly one city is selected.
+- Delivery: a 4-page Power BI dashboard (market overview, pricing, host performance, review activity) with filters synced across pages.
 
-3. Stating limits is part of the deliverable. Advertised price is not revenue; review activity is not satisfaction; a missing host response rate is not a zero.
-
-Extra check: 14 dashboard filter tests (22 assertions) reconcile the Power BI numbers with the pipeline — 14/14 pass.
+Validation: every figure is recomputed independently of the pipeline. 77 cross-checks in pandas (77 match, 0 mismatch) cover volumes, prices by city, review coverage, duplicates and scope. Then 14 filter tests in Power BI (22 assertions) check that the dashboard responds correctly to its relationships and slicers — 14/14 pass. The pipeline is also run twice to confirm the output tables are byte-identical (SHA-256).
 
 Tools: DuckDB, Python, SQL, Power BI, DAX.
 Code, documentation and screenshots: https://github.com/yannick-maya/data-Air-BNB
@@ -32,26 +30,23 @@ Code, documentation and screenshots: https://github.com/yannick-maya/data-Air-BN
 ## LinkedIn - version française
 
 ```
-Semaine 1 de l'AnalystLab Africa Experience Lab — intelligence de marché Airbnb sur 279 712 annonces et 5 373 143 avis, dans 10 villes.
+Semaine 1 de l'AnalystLab Africa Experience Lab — intelligence de marché Airbnb construite à partir de 279 712 annonces et 5 373 143 avis, sur 10 villes.
 
-Ce que j'ai construit : un pipeline SQL/DuckDB reproductible, une validation indépendante en pandas (77/77 contrôles), un modèle Power BI en étoile et un tableau de bord de 4 pages couvrant l'offre, les prix affichés, les indicateurs hôtes et l'activité des avis.
+Le projet en trois blocs :
 
-Trois choses que ce projet m'a apprises :
+- Préparation : un pipeline SQL/DuckDB reproductible qui charge les fichiers bruts, les nettoie et construit un modèle en étoile (une table de faits des avis mensuels et des dimensions annonces, villes et calendrier).
 
-1. La validation change les conclusions. Chaque KPI d'avis est reconstruit sur le fichier complet — 5 373 143 enregistrements, 10 villes — puis recalculé indépendamment : 77 contrôles croisés, y compris les identifiants d'avis répétés. Les chiffres ne sont publiés que lorsque les deux calculs concordent.
+- Analyse : 12 familles de KPI couvrant l'offre, les prix affichés, le comportement des hôtes et l'activité des avis, avec deux garde-fous. Les prix restent dans leur devise locale (aucune conversion, et le total des prix est volontairement vide tant qu'une seule ville n'est pas sélectionnée), et les valeurs manquantes ne sont jamais transformées en zéros.
 
-2. Dix devises, zéro conversion. Plutôt que d'additionner des prix qui n'ont pas la même unité, j'ai analysé chaque ville dans sa propre devise et utilisé un indice de prix sans unité pour comparer les marchés. Dans le tableau de bord, le total des prix reste volontairement vide tant qu'une seule ville n'est pas sélectionnée.
+- Restitution : un tableau de bord Power BI de 4 pages (vue marché, prix, performance des hôtes, activité des avis) avec des filtres synchronisés entre les pages.
 
-3. Dire ce que les données ne montrent pas fait partie du livrable. Un prix affiché n'est pas un revenu ; l'activité des avis n'est pas la satisfaction ; un taux de réponse hôte manquant n'est pas un zéro.
-
-Vérification supplémentaire : 14 tests de filtres sur le tableau de bord (22 assertions) réconcilient les chiffres Power BI avec le pipeline — 14/14 validés.
+Validation : chaque chiffre est recalculé indépendamment du pipeline. 77 contrôles croisés en pandas (77 conformes, 0 écart) portent sur les volumes, les prix par ville, la couverture des avis, les doublons et le périmètre. Puis 14 tests de filtres dans Power BI (22 assertions) vérifient que le tableau de bord réagit correctement à ses relations et à ses slicers — 14/14 validés. Le pipeline est aussi exécuté deux fois pour confirmer que les tables de sortie sont identiques octet pour octet (SHA-256).
 
 Outils : DuckDB, Python, SQL, Power BI, DAX.
-
 Code, documentation et captures d'écran : https://github.com/yannick-maya/data-Air-BNB
 
 #AnalystLabAfrica #DataAnalytics #PowerBI #SQL #DuckDB #DataQuality
 ```
 
 ## X (Twitter)
-Week 1 @analystlabafric: Airbnb market intelligence on 279K listings and 5.37M reviews across 10 cities. DuckDB + SQL + Power BI. Biggest lesson: validate before you visualise - my first review file was cut at Excel's row limit and covered one city. Rebuilt on the complete file. Prices analysed per currency, never mixed. https://github.com/yannick-maya/data-Air-BNB #AnalystLabAfrica
+Week 1 @analystlabafric: Airbnb market intelligence on 279,712 listings and 5,373,143 reviews across 10 cities. Reproducible DuckDB/SQL pipeline, star-schema Power BI dashboard, 77 independent pandas checks + 14 dashboard filter tests (14/14). Prices kept in local currencies, never mixed. https://github.com/yannick-maya/data-Air-BNB #AnalystLabAfrica
