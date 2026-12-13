@@ -1,0 +1,33 @@
+// T1-T14 validation evidence for the Power BI model.
+// How to use: DAX query view > Ctrl+A > paste this whole block > Run.
+// Every row must show Pass = True. Then screenshot the result as screenshots/06_validation_filter_test_dax.png.
+// Filters are applied on dim_city (relationship dim_city -> dim_listings), so this also tests the model relationships.
+// Expected values come from the independent pandas validation (77/77 checks) on the same processed files.
+
+EVALUATE
+UNION (
+    ROW ( "Test", "T1 listings", "Expected", 279712, "Observed", [Total Listings], "Pass", ROUND ( [Total Listings], 2 ) = 279712 ),
+    ROW ( "Test", "T1 cities", "Expected", 10, "Observed", [Cities Represented], "Pass", ROUND ( [Cities Represented], 2 ) = 10 ),
+    ROW ( "Test", "T1 hosts", "Expected", 182024, "Observed", [Hosts (pseudonymised)], "Pass", ROUND ( [Hosts (pseudonymised)], 2 ) = 182024 ),
+    ROW ( "Test", "T2 sum of city bars", "Expected", 279712, "Observed", SUMX ( VALUES ( dim_listings[city] ), [Total Listings] ), "Pass", ROUND ( SUMX ( VALUES ( dim_listings[city] ), [Total Listings] ), 2 ) = 279712 ),
+    ROW ( "Test", "T3 Paris listings", "Expected", 64690, "Observed", CALCULATE ( [Total Listings], dim_city[city] = "Paris" ), "Pass", ROUND ( CALCULATE ( [Total Listings], dim_city[city] = "Paris" ), 2 ) = 64690 ),
+    ROW ( "Test", "T3 Paris median price", "Expected", 80, "Observed", CALCULATE ( [Median Price (local)], dim_city[city] = "Paris" ), "Pass", ROUND ( CALCULATE ( [Median Price (local)], dim_city[city] = "Paris" ), 2 ) = 80 ),
+    ROW ( "Test", "T3 Paris mean price", "Expected", 113.2, "Observed", ROUND ( CALCULATE ( [Mean Price (local)], dim_city[city] = "Paris" ), 1 ), "Pass", ROUND ( CALCULATE ( [Mean Price (local)], dim_city[city] = "Paris" ), 1 ) = 113.2 ),
+    ROW ( "Test", "T4 Paris private room listings", "Expected", 7492, "Observed", CALCULATE ( [Total Listings], dim_city[city] = "Paris", dim_listings[room_type] = "Private room" ), "Pass", ROUND ( CALCULATE ( [Total Listings], dim_city[city] = "Paris", dim_listings[room_type] = "Private room" ), 2 ) = 7492 ),
+    ROW ( "Test", "T4 Paris private room median", "Expected", 53, "Observed", CALCULATE ( [Median Price (local)], dim_city[city] = "Paris", dim_listings[room_type] = "Private room" ), "Pass", ROUND ( CALCULATE ( [Median Price (local)], dim_city[city] = "Paris", dim_listings[room_type] = "Private room" ), 2 ) = 53 ),
+    ROW ( "Test", "T5 New York median price", "Expected", 99, "Observed", CALCULATE ( [Median Price (local)], dim_city[city] = "New York" ), "Pass", ROUND ( CALCULATE ( [Median Price (local)], dim_city[city] = "New York" ), 2 ) = 99 ),
+    ROW ( "Test", "T5 New York entire place listings", "Expected", 19397, "Observed", CALCULATE ( [Total Listings], dim_city[city] = "New York", dim_listings[room_type] = "Entire place" ), "Pass", ROUND ( CALCULATE ( [Total Listings], dim_city[city] = "New York", dim_listings[room_type] = "Entire place" ), 2 ) = 19397 ),
+    ROW ( "Test", "T6 price blank at total (1 = blank)", "Expected", 1, "Observed", IF ( ISBLANK ( [Median Price (local)] ), 1, 0 ), "Pass", IF ( ISBLANK ( [Median Price (local)] ), 1, 0 ) = 1 ),
+    ROW ( "Test", "T7 entire apartment listings", "Expected", 138989, "Observed", CALCULATE ( [Total Listings], dim_listings[property_type] = "Entire apartment" ), "Pass", ROUND ( CALCULATE ( [Total Listings], dim_listings[property_type] = "Entire apartment" ), 2 ) = 138989 ),
+    ROW ( "Test", "T8 review records", "Expected", 5373143, "Observed", [Total Review Records], "Pass", ROUND ( [Total Review Records], 2 ) = 5373143 ),
+    ROW ( "Test", "T8 listings with reviews", "Expected", 193556, "Observed", [Listings with Reviews], "Pass", ROUND ( [Listings with Reviews], 2 ) = 193556 ),
+    ROW ( "Test", "T9 Rome review records", "Expected", 1113360, "Observed", CALCULATE ( [Total Review Records], dim_city[city] = "Rome" ), "Pass", ROUND ( CALCULATE ( [Total Review Records], dim_city[city] = "Rome" ), 2 ) = 1113360 ),
+    ROW ( "Test", "T9 Rome listings with reviews", "Expected", 21205, "Observed", CALCULATE ( [Listings with Reviews], dim_city[city] = "Rome" ), "Pass", ROUND ( CALCULATE ( [Listings with Reviews], dim_city[city] = "Rome" ), 2 ) = 21205 ),
+    ROW ( "Test", "T9 Rome avg rating", "Expected", 93.52, "Observed", ROUND ( CALCULATE ( [Avg Overall Rating (0-100)], dim_city[city] = "Rome" ), 2 ), "Pass", ROUND ( CALCULATE ( [Avg Overall Rating (0-100)], dim_city[city] = "Rome" ), 2 ) = 93.52 ),
+    ROW ( "Test", "T10 2018 review records", "Expected", 1142496, "Observed", CALCULATE ( [Total Review Records], dim_calendar[year] = 2018 ), "Pass", ROUND ( CALCULATE ( [Total Review Records], dim_calendar[year] = 2018 ), 2 ) = 1142496 ),
+    ROW ( "Test", "T11 Mexico City superhost %", "Expected", 31.87, "Observed", ROUND ( 100 * CALCULATE ( [Superhost %], dim_city[city] = "Mexico City" ), 2 ), "Pass", ROUND ( 100 * CALCULATE ( [Superhost %], dim_city[city] = "Mexico City" ), 2 ) = 31.87 ),
+    ROW ( "Test", "T12 Hong Kong response %", "Expected", 83.33, "Observed", ROUND ( 100 * CALCULATE ( [Avg Host Response Rate], dim_city[city] = "Hong Kong" ), 2 ), "Pass", ROUND ( 100 * CALCULATE ( [Avg Host Response Rate], dim_city[city] = "Hong Kong" ), 2 ) = 83.33 ),
+    ROW ( "Test", "T13 Sydney entire place share %", "Expected", 60.54, "Observed", ROUND ( 100 * CALCULATE ( [Share of Listings in City %], dim_city[city] = "Sydney", dim_listings[room_type] = "Entire place" ), 2 ), "Pass", ROUND ( 100 * CALCULATE ( [Share of Listings in City %], dim_city[city] = "Sydney", dim_listings[room_type] = "Entire place" ), 2 ) = 60.54 ),
+    ROW ( "Test", "T14 Paris band 4 listings", "Expected", 15803, "Observed", CALCULATE ( [Total Listings], dim_city[city] = "Paris", dim_listings[accommodates_band] = "4" ), "Pass", ROUND ( CALCULATE ( [Total Listings], dim_city[city] = "Paris", dim_listings[accommodates_band] = "4" ), 2 ) = 15803 )
+)
+ORDER BY [Test]
