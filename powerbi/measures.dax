@@ -103,9 +103,11 @@ Rating Coverage % = DIVIDE ( [Rated Listings], [Total Listings] )
 Perfect-100 Share of Rated % =
     DIVIDE ( CALCULATE ( COUNTROWS ( dim_listings ), dim_listings[review_scores_rating] = 100 ), [Rated Listings] )
 
-    Avg Sub-score: Cleanliness = AVERAGE ( dim_listings[review_scores_cleanliness] )
-    Avg Sub-score: Location    = AVERAGE ( dim_listings[review_scores_location] )
-    Avg Sub-score: Value       = AVERAGE ( dim_listings[review_scores_value] )
+Avg Sub-score: Cleanliness = AVERAGE ( dim_listings[review_scores_cleanliness] )
+
+Avg Sub-score: Location = AVERAGE ( dim_listings[review_scores_location] )
+
+Avg Sub-score: Value = AVERAGE ( dim_listings[review_scores_value] )
 
 // ------------------------------ 5. DATA-QUALITY GUARDRAILS (show on the pages) ------------------------------
 Cities with Review Records =

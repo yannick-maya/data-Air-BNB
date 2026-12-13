@@ -1,0 +1,25 @@
+// Targeted fix batch - page 3 (host performance) and rating sub-scores.
+// Safe: "Update model" only creates/updates the measures listed below.
+// Every other measure of _Measures stays exactly as it is (no deletion, no reset).
+// How to apply: Power BI > DAX query view > select all (Ctrl+A), delete, paste this block, click "Update model".
+
+DEFINE
+    MEASURE '_Measures'[Superhost %] =
+        DIVIDE ( COUNTROWS ( FILTER ( dim_listings, dim_listings[host_is_superhost] = TRUE () ) ),
+            COUNTROWS ( FILTER ( dim_listings, NOT ISBLANK ( dim_listings[host_is_superhost] ) ) ) )
+
+    MEASURE '_Measures'[Identity Verified %] =
+        DIVIDE ( COUNTROWS ( FILTER ( dim_listings, dim_listings[host_identity_verified] = TRUE () ) ),
+            COUNTROWS ( FILTER ( dim_listings, NOT ISBLANK ( dim_listings[host_identity_verified] ) ) ) )
+
+    MEASURE '_Measures'[Perfect-100 Share of Rated %] =
+        DIVIDE ( CALCULATE ( COUNTROWS ( dim_listings ), dim_listings[review_scores_rating] = 100 ), [Rated Listings] )
+
+    MEASURE '_Measures'[Avg Sub-score: Cleanliness] =
+        AVERAGE ( dim_listings[review_scores_cleanliness] )
+
+    MEASURE '_Measures'[Avg Sub-score: Location] =
+        AVERAGE ( dim_listings[review_scores_location] )
+
+    MEASURE '_Measures'[Avg Sub-score: Value] =
+        AVERAGE ( dim_listings[review_scores_value] )

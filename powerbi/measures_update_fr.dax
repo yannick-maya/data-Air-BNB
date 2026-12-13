@@ -83,9 +83,12 @@ DEFINE
         DIVIDE ( [Rated Listings]; [Total Listings] )
     MEASURE '_Measures'[Perfect-100 Share of Rated %] =
         DIVIDE ( CALCULATE ( COUNTROWS ( dim_listings ); dim_listings[review_scores_rating] = 100 ); [Rated Listings] )
-        Avg Sub-score: Cleanliness = AVERAGE ( dim_listings[review_scores_cleanliness] )
-        Avg Sub-score: Location    = AVERAGE ( dim_listings[review_scores_location] )
-        Avg Sub-score: Value       = AVERAGE ( dim_listings[review_scores_value] )
+    MEASURE '_Measures'[Avg Sub-score: Cleanliness] =
+        AVERAGE ( dim_listings[review_scores_cleanliness] )
+    MEASURE '_Measures'[Avg Sub-score: Location] =
+        AVERAGE ( dim_listings[review_scores_location] )
+    MEASURE '_Measures'[Avg Sub-score: Value] =
+        AVERAGE ( dim_listings[review_scores_value] )
     MEASURE '_Measures'[Cities with Review Records] =
         CALCULATE ( DISTINCTCOUNT ( dim_city[city] ); dim_city[in_review_file] = TRUE () )
     MEASURE '_Measures'[Review Coverage Warning] =
