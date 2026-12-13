@@ -90,25 +90,30 @@ Three independent layers:
 
 Discrepancies investigated: none in this run. The earlier review-scope logic (`in_review_scope`) is kept as a guard so that a partial Reviews file is still handled correctly (decision D-13).
 
-## 3. Power BI filter tests (to run in your .pbix)
-Expected values come from the model. Record the observed value and a screenshot for each.
+## 3. Power BI filter tests (executed in the .pbix)
+Method: `powerbi/validation_tests.dax` runs 22 numeric assertions covering T1-T14 in one DAX query, with every filter applied on `dim_city` (so the `dim_city -> dim_listings` relationship is exercised) or on the fact/review table. Each row returns an `Expected` value, the `Observed` value computed by the model and a boolean `Pass`.
+Evidence: `screenshots/06_validation_filter_test_dax.png` (all rows `Pass = true`). T13 was additionally confirmed visually on page 1 with City = Sydney (the donut shows Entire place = 60.5%).
 
 | # | Action in the dashboard | Expected result | Observed | Pass |
 |---|---|---|---|---|
-| T1 | No filter, Page 1 | Total Listings **279,712**; Cities **10**; Hosts **182,024** | | |
-| T2 | Sum of the "listings by city" bars | 279,712 (equals T1) | | |
-| T3 | City = **Paris** | Listings **64,690**; Median Price **80 EUR**; Mean Price **113.2** EUR | | |
-| T4 | City = Paris + Room type = **Private room** | Listings **7,492**; Median Price **53** | | |
-| T5 | City = **New York** | Median Price **99 USD**; Entire place listings **19,397** | | |
-| T6 | No city selected, Page 2 | `Median Price (local)` is **blank** at total level and the note says "select ONE city" (currency guard works) | | |
-| T7 | Property type = Entire apartment | Total Listings **138,989** | | |
-| T8 | Page 4, no filter | Total Review Records **5,373,143**; Listings with Reviews **193,556** | | |
-| T9 | Page 4, City = **Rome** | Total Review Records **1,113,360**; Listings with Reviews **21,205**; Avg Rating **93.52** | | |
-| T10 | Page 4, year = 2018 | Total Review Records **1,142,496** | | |
-| T11 | Page 3, City = Mexico City | Superhost % **31.87%** | | |
-| T12 | Page 3, City = Hong Kong | Avg Host Response Rate **83.33%** | | |
-| T13 | City = Sydney, Page 1 | Entire place share **60.54%** | | |
-| T14 | Accommodates band = 4 and City = Paris | Listings **15,803** | | |
+| T1 | No filter, Page 1 | Total Listings **279,712**; Cities **10**; Hosts **182,024** | 279,712 / 10 / 182,024 | PASS |
+| T2 | Sum of the "listings by city" bars | 279,712 (equals T1) | 279,712 | PASS |
+| T3 | City = **Paris** | Listings **64,690**; Median Price **80 EUR**; Mean Price **113.2** EUR | 64,690 / 80 / 113.2 | PASS |
+| T4 | City = Paris + Room type = **Private room** | Listings **7,492**; Median Price **53** | 7,492 / 53 | PASS |
+| T5 | City = **New York** | Median Price **99 USD**; Entire place listings **19,397** | 99 / 19,397 | PASS |
+| T6 | No city selected, Page 2 | `Median Price (local)` is **blank** at total level and the note says "select ONE city" (currency guard works) | blank at total level (flag = 1) | PASS |
+| T7 | Property type = Entire apartment | Total Listings **138,989** | 138,989 | PASS |
+| T8 | Page 4, no filter | Total Review Records **5,373,143**; Listings with Reviews **193,556** | 5,373,143 / 193,556 | PASS |
+| T9 | Page 4, City = **Rome** | Total Review Records **1,113,360**; Listings with Reviews **21,205**; Avg Rating **93.52** | 1,113,360 / 21,205 / 93.52 | PASS |
+| T10 | Page 4, year = 2018 | Total Review Records **1,142,496** | 1,142,496 | PASS |
+| T11 | Page 3, City = Mexico City | Superhost % **31.87%** | 31.87% | PASS |
+| T12 | Page 3, City = Hong Kong | Avg Host Response Rate **83.33%** | 83.33% | PASS |
+| T13 | City = Sydney, Page 1 | Entire place share **60.54%** | 60.54% | PASS |
+| T14 | Accommodates band = 4 and City = Paris | Listings **15,803** | 15,803 | PASS |
+
+Result: 14/14 tests pass (22/22 assertions true).
+
+Two measures needed a correction during the build, both documented in the Git history: `Superhost %` and `Identity Verified %` originally used `COUNT()` on a Boolean column, which DAX rejects ("The function COUNT cannot work with values of type Boolean"); they now use `COUNTROWS ( FILTER ( ... , NOT ISBLANK ( ... ) ) )`. This is why the denominator is "listings with a known flag", consistent with the KPI definition sheet. A bare-query `ALLSELECTED` artefact on T13 was replaced by an explicit `ALL ( dim_listings[room_type] )` denominator in the test query; the visual behaves as expected.
 
 If a value differs: check (a) relationship directions, (b) that `dim_listings` loaded 279,712 rows, (c) that a slicer is not active on another page (sync slicers), (d) numeric types in Power Query, then document the cause here.
 

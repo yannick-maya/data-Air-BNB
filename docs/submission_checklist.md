@@ -1,23 +1,23 @@
 # Final submission checklist (deadline: Thursday 23:59 WAT, official Week 1 form; aim to submit by 18:00)
 
 ## Required deliverables (Track A)
-- [ ] 1. Power BI `.pbix` -> `powerbi/Airbnb_Market_Intelligence.pbix`
+- [x] 1. Power BI `.pbix` -> `powerbi/Airbnb_Market_Intelligence.pbix`
 - [x] 2. SQL / Python preparation scripts -> `sql/`, `run_pipeline.py`, `scripts/`
 - [x] 3. Data-quality assessment -> `docs/data_quality_assessment.md`
 - [x] 4. KPI definition sheet -> `docs/kpi_definition_sheet.md`
-- [ ] 5. Dashboard screenshots -> `screenshots/` (see its README)
-- [ ] 6. Validation evidence -> `docs/validation_evidence.md` (Power BI column filled, T1 to T14 done)
+- [x] 5. Dashboard screenshots -> `screenshots/` (6 pages + validation, see its README)
+- [x] 6. Validation evidence -> `docs/validation_evidence.md` (Power BI column filled, T1 to T14 done)
 - [x] 7. Executive summary -> `docs/executive_summary.md`
 - [x] 8. README -> `README.md`
 
 ## Submission requirements (section 9)
 - [x] Source code, SQL, dashboard assets
-- [ ] Evidence of inspection, validation, testing (pipeline side: 77/77 checks; dashboard side: T1-T14 pending)
+- [x] Evidence of inspection, validation, testing (pipeline side: 77/77 checks; dashboard side: 14/14 tests, 22/22 assertions)
 - [x] Findings and recommendations -> `docs/executive_summary.md`
-- [ ] Contribution and collaboration evidence -> `docs/contribution_and_feedback_log.md`
+- [ ] Contribution and collaboration evidence -> `docs/contribution_and_feedback_log.md` (pre-filled, user fields to confirm)
 - [ ] Record of improvements after feedback (same file)
 - [ ] 5-10 minute recorded presentation -> script in `docs/presentation_script.md`
-- [ ] Clean folder and file names; a reviewer can reproduce the work (pipeline re-runs deterministically; screenshots/pbix missing)
+- [x] Clean folder and file names; a reviewer can reproduce the work (pipeline re-runs deterministically; `.pbix` and screenshots included)
 
 ## Professional development
 - [x] GitHub repository updated (raw CSVs and the `.duckdb` file excluded via `.gitignore`)
