@@ -1,0 +1,13 @@
+// Fix for the two measures that showed "Error" on page 3 (Superhost %, Identity Verified %).
+// Cause: the denominator used COUNT() on a True/False column.
+// New logic matches the KPI definition sheet: TRUE rows / listings with a known flag.
+// How to apply: Power BI > DAX query view > paste this whole block > click "Update model".
+
+DEFINE
+    MEASURE '_Measures'[Superhost %] =
+        DIVIDE ( COUNTROWS ( FILTER ( dim_listings, dim_listings[host_is_superhost] = TRUE () ) ),
+            COUNTROWS ( FILTER ( dim_listings, NOT ISBLANK ( dim_listings[host_is_superhost] ) ) ) )
+
+    MEASURE '_Measures'[Identity Verified %] =
+        DIVIDE ( COUNTROWS ( FILTER ( dim_listings, dim_listings[host_identity_verified] = TRUE () ) ),
+            COUNTROWS ( FILTER ( dim_listings, NOT ISBLANK ( dim_listings[host_identity_verified] ) ) ) )

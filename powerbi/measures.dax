@@ -69,10 +69,12 @@ Avg Host Acceptance Rate = AVERAGE ( dim_listings[host_acceptance_rate] )
 Acceptance Rate Coverage % = DIVIDE ( COUNT ( dim_listings[host_acceptance_rate] ), [Total Listings] )
 
 Superhost % =
-    DIVIDE ( CALCULATE ( COUNTROWS ( dim_listings ), dim_listings[host_is_superhost] = TRUE () ), COUNT ( dim_listings[host_is_superhost] ) )
+    DIVIDE ( COUNTROWS ( FILTER ( dim_listings, dim_listings[host_is_superhost] = TRUE () ) ),
+        COUNTROWS ( FILTER ( dim_listings, NOT ISBLANK ( dim_listings[host_is_superhost] ) ) ) )
 
 Identity Verified % =
-    DIVIDE ( CALCULATE ( COUNTROWS ( dim_listings ), dim_listings[host_identity_verified] = TRUE () ), COUNT ( dim_listings[host_identity_verified] ) )
+    DIVIDE ( COUNTROWS ( FILTER ( dim_listings, dim_listings[host_identity_verified] = TRUE () ) ),
+        COUNTROWS ( FILTER ( dim_listings, NOT ISBLANK ( dim_listings[host_identity_verified] ) ) ) )
 
 Instant Bookable % = DIVIDE ( CALCULATE ( COUNTROWS ( dim_listings ), dim_listings[instant_bookable] = TRUE () ), [Total Listings] )
 

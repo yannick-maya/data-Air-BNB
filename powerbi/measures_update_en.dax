@@ -54,9 +54,11 @@ DEFINE
     MEASURE '_Measures'[Acceptance Rate Coverage %] =
         DIVIDE ( COUNT ( dim_listings[host_acceptance_rate] ), [Total Listings] )
     MEASURE '_Measures'[Superhost %] =
-        DIVIDE ( CALCULATE ( COUNTROWS ( dim_listings ), dim_listings[host_is_superhost] = TRUE () ), COUNT ( dim_listings[host_is_superhost] ) )
+        DIVIDE ( COUNTROWS ( FILTER ( dim_listings, dim_listings[host_is_superhost] = TRUE () ) ),
+        COUNTROWS ( FILTER ( dim_listings, NOT ISBLANK ( dim_listings[host_is_superhost] ) ) ) )
     MEASURE '_Measures'[Identity Verified %] =
-        DIVIDE ( CALCULATE ( COUNTROWS ( dim_listings ), dim_listings[host_identity_verified] = TRUE () ), COUNT ( dim_listings[host_identity_verified] ) )
+        DIVIDE ( COUNTROWS ( FILTER ( dim_listings, dim_listings[host_identity_verified] = TRUE () ) ),
+        COUNTROWS ( FILTER ( dim_listings, NOT ISBLANK ( dim_listings[host_identity_verified] ) ) ) )
     MEASURE '_Measures'[Instant Bookable %] =
         DIVIDE ( CALCULATE ( COUNTROWS ( dim_listings ), dim_listings[instant_bookable] = TRUE () ), [Total Listings] )
     MEASURE '_Measures'[Total Review Records] =
